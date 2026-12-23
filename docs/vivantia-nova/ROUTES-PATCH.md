@@ -1,9 +1,11 @@
 # Routes patch — Stage 5 corporate pages (apply manually, then build)
 
-Status: PROPOSED patch note. `main.wasp.ts` is deliberately NOT overwritten
-from here: the full `wasp install && wasp build` is unverified in the sandbox
-(npm ECONNRESET, 2026-12-23), so route wiring must be applied and compiled
-where the build runs (local/CI) before merging PR #1.
+Status: APPLIED in staged `template/app/main.wasp.ts` (2026-12-23) —
+additions only vs the cloned file (9 imports + 9 routes, diff-verified,
+nothing removed/changed). Still NOT compiled: the full
+`wasp install && wasp build` is unverified in the sandbox (npm ECONNRESET,
+2026-12-23), so compile where the build runs (local/CI) before merging
+PR #1. This note remains as the record of the exact change.
 
 Components already staged in `template/app/src/landing-page/pages/`:
 AboutPage, DivisionsPage, LogisticsPage, MedicalPage, ConstructionPage,
