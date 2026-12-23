@@ -15,15 +15,16 @@ Rule: one stage at a time, stop at each gate for mu's explicit approve.
 | 6 Roles, Organizations & Audit | IN REVIEW (design only) | `STAGE6-ROLES-ORG-AUDIT-DESIGN.md` PROPOSED (roles/org/audit, medical Restricted, fleet options undecided); no schema changes; needs Stage 1–3 approvals. | Approve Stage 3 ADRs first |
 | 7 Logistics MVP | IN REVIEW (domain code) | Pure-TS domain in `template/app/src/logistics/` (canonical states, bilingual labels, transitions, approval event, RBAC medical-Restricted, audit) + `STAGE7-LOGISTICS-MVP-DESIGN.md` PROPOSED; strict tsc + node:test 11/11 verified 2026-12-23. No UI/API/DB/migration; real dispatch interview still needed. No GPS/POD claims. | Interview: map the real dispatch workflow |
 | 8 Documents, Notifications & Reports | IN REVIEW (design only) | `STAGE8-DOCUMENTS-NOTIFICATIONS-REPORTS.md` PROPOSED (private bucket/signed URLs/limits/malware plan, bilingual notifications no sensitive subjects, CSV formula-injection protection, UTC, jobs retries/dead-letter). Depends on Stage 2 decisions (storage region, email provider). | Stage 2 decisions |
-| 9 Quality, Security & Observability | IN REVIEW (setup staged) | `.github/workflows/ci.yml` staged (YAML-validated; wasp install/typecheck/build/audit/secret-scan) + `QUALITY-PLAN.md` Playwright/axe EN/AR plan; first green CI run still owed. | Approve branch work |
+| 9 Quality, Security & Observability | IN REVIEW (setup staged) | `.github/workflows/ci.yml` written + YAML-validated (wasp install/typecheck/build/audit/secret-scan) but NOT pushable by the GitHub App (workflows permission, 403) — mu adds it manually from the pack; `QUALITY-PLAN.md` Playwright/axe EN/AR plan; first green CI run still owed. | Approve branch work |
 | 10 Deployment, Backup & Rollback | IN REVIEW (runbooks only) | `docs/runbooks/` procedures written (backup/restore drill, rollback, secrets, domain/DNS checklist); NO deployment, no region chosen (PDPL first), restore drill + rollback test NOT performed, no production approval sought or given. | Written approval only after Stages 2+9 |
 | 11 Handover & Go/No-Go | IN REVIEW | `HANDOVER-GO-NOGO.md`: deliverable register, ADR index, compliance applicability register (PDPL/NCA/ZATCA determined-not-implied), Go/No-Go checklist — current recommendation NO-GO (build unverified, ADRs unapproved, facts REQUIRED). | Final gate after 0–10 |
 
-## Next prompt (ready to run, Stage 4 in-repo)
+## Next prompt (ready to run, build verification)
 ```text
-[Stage 4 continuation] Follow the Global Rules. Branch: stage-04-brand-shell-rtl-i18n.
-Copy assets/vivantia_nova_logo_transparent.svg into template/app/src/client/static/,
-apply repo-patch Hero.tsx + contentSections.tsx, run the Wasp typecheck/build,
-screenshot the landing page EN + AR (RTL), light + dark, 360/768/1280.
-Report real command results; do not claim a pass for anything not run.
+[Build verification] Follow the Global Rules. Branch: stage-04-vivantia-nova-landing (PR #1).
+Where the network allows: wasp install && wasp build in template/app, wire the
+routes from docs/vivantia-nova/ROUTES-PATCH.md, add .github/workflows/ci.yml
+manually, screenshot landing + Stage 5 pages EN + AR (RTL), light + dark,
+360/768/1280. Report real command results; do not claim a pass for anything not run.
+Founder gates still open: ADRs, palette, first-revenue activity, fleet, company facts.
 ```
