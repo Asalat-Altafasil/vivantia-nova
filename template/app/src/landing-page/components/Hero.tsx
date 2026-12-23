@@ -4,8 +4,8 @@
 // tokens come from the supplied official logo (playbook Stage 3).
 // Before use: copy assets/vivantia_nova_logo_transparent.svg into
 // template/app/src/client/static/ and confirm the import path compiles.
-import { Button } from "../../../client/components/ui/button";
-import vivantiaLogo from "../../../client/static/vivantia_nova_logo_transparent.svg";
+import { Button } from "../../client/components/ui/button";
+import vivantiaLogo from "../../client/static/vivantia_nova_logo_transparent.svg";
 
 export function Hero() {
   return (
