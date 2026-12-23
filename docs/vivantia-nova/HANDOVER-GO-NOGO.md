@@ -1,0 +1,54 @@
+# Stage 11 — Handover & Go/No-Go (current assessment: NO-GO)
+
+Status: living handover document. Recommendation today: **NO-GO** for any
+production or public launch. The build is a verified-in-parts prototype
+set; the blockers below are real and none is waived by this document.
+
+## Deliverable register (honest statuses)
+| Deliverable | Status | Evidence / limit |
+|---|---|---|
+| Landing + Stage 5 corporate pages (standalone) | IN REVIEW | Render-verified EN/AR + mobile; placeholders REQUIRED |
+| In-repo Hero/contentSections + Stage 5 Wasp pages | IN REVIEW | Isolated strict tsc passes; routes unwired (ROUTES-PATCH.md) |
+| ADR-001..005 + brand tokens | IN REVIEW | All PROPOSED; mu approval owed |
+| Stage 1/2 registers (decision log, company info, PDPL map) | BLOCKED - INFORMATION REQUIRED | Drafts exist; facts/decisions/adviser owed |
+| Stage 6 roles/org/audit design | IN REVIEW (design only) | No schema change; fleet decision open |
+| Stage 7 logistics domain code + tests | IN REVIEW | Pure TS; strict tsc + tests 11/11 (2026-12-23); no UI/API/DB yet; dispatch interview owed |
+| Stage 8 documents/notifications/reports design | IN REVIEW (design only) | Pending Stage 2 provider/region decisions |
+| Stage 9 CI workflow + quality plan | IN REVIEW (setup staged) | CI file not pushable by the GitHub App (workflows permission); first green run owed |
+| Stage 10 runbooks | IN REVIEW (procedures only) | No deployment; restore drill + rollback test NOT performed |
+| Full `wasp install && wasp build` | BLOCKED - INFORMATION REQUIRED | npm ECONNRESET in sandbox; verify locally/CI |
+
+## ADR index
+ADR-001 stack (Wasp) · ADR-002 database/hosting (PG18, no region before
+PDPL map) · ADR-003 payments (disabled unless online billing real; no
+ZATCA claim) · ADR-004 auth (email + MFA admins) · ADR-005 AI demo
+(remove). All in `docs/adr/`, all PROPOSED.
+
+## Compliance applicability register (determined, not implied)
+| Regime | Applicability | Status |
+|---|---|---|
+| PDPL (SDAIA) | Expected to apply once personal data is processed; exact duties for the actual entity REQUIRED | Draft flow map only; qualified Saudi adviser review owed; no compliance claimed |
+| NCA controls | Applicability depends on entity/sector classification: REQUIRED determination | Not assessed; no claim |
+| ZATCA e-invoicing | Applies only if/when the entity is VAT-registered and in scope: REQUIRED determination | Simulation/design only; no live Fatoora connection, no VAT identity claimed |
+| Medical licensing | Medical activity restricted to actual approved licensed scope: REQUIRED evidence | Division disabled; no clinical/hospital/pharmacy service implied |
+| Trademark (SAIP) | Filing decision parked by mu | Earlier exact-name search is not clearance; adviser owed before launch |
+
+## Go/No-Go checklist
+- [ ] ADRs approved by mu
+- [ ] Palette decision (logo gold/green vs Ultra Midnight/Sand)
+- [ ] First-revenue activity + Gate 1 decisions answered
+- [ ] Company facts supplied (CR, licences, contacts) — register filled
+- [ ] PDPL map reviewed by a qualified Saudi adviser; region chosen after
+- [ ] Full Wasp build green locally/CI; routes wired; CI file added + green
+- [ ] Dispatch workflow interview done; Stage 7 UI/API built + Playwright journey
+- [ ] Restore drill performed with evidence; rollback tested on staging
+- [ ] Penetration test before any external users
+- [ ] Privacy/Terms legal review completed; Arabic copy native-proofed
+- [ ] No unproven claims anywhere (GPS/POD, licences, clients, metrics)
+
+## Recommendation
+NO-GO for production/public launch until every box above is evidenced.
+GO for continued branch development and review (PR #1), which is where
+the work stands. Next unlocks, in order: mu approves ADRs + palette,
+answers first-revenue question, supplies company facts, and someone runs
+`wasp install && wasp build` where the network allows it.
