@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="vivantiaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffdf92"/>
+      <stop offset="48%" stop-color="#ebbb66"/>
+      <stop offset="100%" stop-color="#d19841"/>
+    </linearGradient>
+  </defs>
+  <path d="M 102.40,163.77 L 209.44,353.58 L 346.45,353.58 L 443.50,319.33 Z" fill="url(#vivantiaGold)"/>
+  <path d="M 921.60,162.34 L 363.57,410.67 L 240.84,412.10 L 327.89,561.95 L 409.24,563.38 L 734.64,303.63 L 908.76,170.90 L 911.61,172.33 L 429.22,631.88 L 367.86,633.31 L 503.44,861.66 L 686.12,546.25 L 853.10,269.38 Z" fill="url(#vivantiaGold)"/>
+</svg>
