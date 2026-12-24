@@ -26,6 +26,8 @@ import { PublicTrackingPage } from "./src/one/PublicTrackingPage" with { type: "
 import { ContractsCoordinatorPage } from "./src/one/DivisionPrototypePage" with { type: "ref" };
 import { ConstructionCoordinatorPage } from "./src/one/DivisionPrototypePage" with { type: "ref" };
 import { MedicalCoordinatorPage } from "./src/one/DivisionPrototypePage" with { type: "ref" };
+import { IntakePage } from "./src/one/IntakePage" with { type: "ref" };
+import { SettingsPage } from "./src/one/SettingsPage" with { type: "ref" };
 
 import { adminSpec } from "./src/admin/admin.wasp";
 import { analyticsSpec } from "./src/analytics/analytics.wasp";
@@ -36,6 +38,7 @@ import { fileUploadSpec } from "./src/file-upload/file-upload.wasp";
 import { paymentSpec } from "./src/payment/payment.wasp";
 import { emailSender } from "./src/server/emailSender.wasp";
 import { userSpec } from "./src/user/user.wasp";
+import { operationsSpec } from "./src/logistics/operations.wasp";
 
 export default app({
   name: "OpenSaaS",
@@ -84,6 +87,8 @@ export default app({
     route("ConstructionCoordinatorRoute", "/one/construction", page(ConstructionCoordinatorPage, { authRequired: true }), { prerender: false }),
     route("MedicalCoordinatorRoute", "/one/medical", page(MedicalCoordinatorPage, { authRequired: true }), { prerender: false }),
     route("PublicTrackingRoute", "/track", page(PublicTrackingPage), { prerender: true }),
+    route("IntakeRoute", "/request", page(IntakePage), { prerender: true }),
+    route("SettingsRoute", "/one/settings", page(SettingsPage, { authRequired: true }), { prerender: false }),
     route("NotFoundRoute", "*", page(NotFoundPage)),
     authSpec,
     userSpec,
@@ -92,5 +97,6 @@ export default app({
     fileUploadSpec,
     analyticsSpec,
     adminSpec,
+    operationsSpec,
   ],
 });

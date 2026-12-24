@@ -15,6 +15,22 @@ Testimonials), staged gold/green Tailwind v4 tokens in
 `src/logistics/operationsServer.ts` (Wasp action handlers, UNCOMPILED).
 Tests 45/45, isolated strict tsc exit 0 with stubs.
 
+V15 (2026-12-24, in-stack only, staged locally, NOT pushed): bilingual
+FAQ/FeaturesGrid staged copies matching clone components (headings/items
+from landingContent faqSection/featureItems/capabilitiesSection; clone
+structure/classes kept; duplicate faqSection merged, corrupted Arabic
+string fixed); staged template/app/schema.prisma = clone schema +
+Organization/Division/UserRole/Shipment/AuditEvent additions ONLY
+(diff: 0 lines removed) marked UNAPPLIED MIGRATION, fleet guard omitted;
+src/logistics/operations.wasp.ts spec file (template convention) applied
+into staged main.wasp.ts (+2 lines: import + operationsSpec in spec list);
+bilingual Header/Nav staged copies (NavBar/constants/Announcement:
+VIVANTIA NOVA logo+brand, Our Business/Capabilities/FAQ/Contact + ONE/
+Dispatch/Driver/Settings, login/menu/aria EN/AR, announcement planned-2027
+honest, no Pricing/Docs/Blog/GitHub-star demo). Imports 0 missing,
+Arabic pairs 78/78 in landingContent, isolated strict tsc exit 0 with
+stubs (probe exit 2), logistics tests 45/45. Wasp build still UNVERIFIED.
+
 
 | Stage | Status | Evidence / what exists | Gate — what mu decides next |
 |---|---|---|---|

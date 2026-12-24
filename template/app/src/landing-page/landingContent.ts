@@ -118,9 +118,6 @@ export const capabilitiesSection = {
   },
 };
 
-export const faqSection = {
-  title: { en: "Questions, answered honestly", ar: "أسئلة، بإجابات صادقة" },
-};
 
 export const contactSection = {
   kicker: { en: "Contact", ar: "تواصل" },
@@ -144,4 +141,54 @@ export const contactSection = {
   },
   invalidEmail: { en: "Enter a valid email address.", ar: "أدخل بريداً إلكترونياً صحيحاً." },
   required: { en: "REQUIRED", ar: "مطلوب" },
+};
+
+export const faqSection = {
+  title: { en: "Questions, answered honestly", ar: "أسئلة، بإجابات صادقة" },
+  learnMore: { en: "Learn more", ar: "اعرف المزيد" },
+  items: [
+    { id: 1, href: "#faq",
+      question: { en: "Is VIVANTIA NOVA operating today?", ar: "هل تعمل فيفانتيا نوفا اليوم؟" },
+      answer: { en: "It is a planned Saudi enterprise for 2027. Activities, licences and contacts are proposed or REQUIRED placeholders until verified.", ar: "هي مؤسسة سعودية مخططة لعام ٢٠٢٧. الأنشطة والتراخيص وجهات الاتصال مقترحة أو عناصر نائبة مطلوبة حتى يتم التحقق منها." } },
+    { id: 2, href: "#faq",
+      question: { en: "What is VIVANTIA NOVA ONE?", ar: "ما هي فيفانتيا نوفا ون؟" },
+      answer: { en: "A planned internal operations platform, logistics first — a prototype direction, not a deployed product or public SaaS.", ar: "منصة عمليات داخلية مخططة، اللوجستيات أولاً — اتجاه نموذج أولي، وليست منتجاً منشوراً ولا خدمة SaaS عامة." } },
+    { id: 3, href: "#faq",
+      question: { en: "Does the medical division treat patients?", ar: "هل يعالج القطاع الطبي المرضى؟" },
+      answer: { en: "No clinical, hospital or pharmacy service is implied. Medical activity is restricted to the actual approved licensed scope, once verified.", ar: "لا يُقصد أي خدمة سريرية أو مستشفيات أو صيدليات. النشاط الطبي مقيد بالنطاق المرخص المعتمد فعلياً، بعد التحقق منه." } },
+    { id: 4, href: "#faq",
+      question: { en: "How do I contact the company?", ar: "كيف أتواصل مع الشركة؟" },
+      answer: { en: "Real contact details are REQUIRED placeholders until supplied.", ar: "بيانات الاتصال الحقيقية عناصر نائبة مطلوبة حتى يتم تزويدها." } },
+  ],
+};
+
+export const featureItems = [
+  { emoji: "🚚", size: "small", name: { en: "Dispatch Control", ar: "التحكم في الإرسال" }, description: { en: "Shipment lifecycle from draft to delivered, with allowed transitions per role.", ar: "دورة حياة الشحنة من المسودة إلى التسليم، مع انتقالات مسموحة حسب الدور." } },
+  { emoji: "🛣️", size: "small", name: { en: "Fleet & Drivers", ar: "الأسطول والسائقون" }, description: { en: "Company vehicles and employed drivers, assigned with a full audit trail.", ar: "مركبات الشركة والسائقون الموظفون، يُسندون مع سجل تدقيق كامل." } },
+  { emoji: "🗂️", size: "medium", name: { en: "Documents", ar: "المستندات" }, description: { en: "Private files, signed short-lived links, permission-checked access.", ar: "ملفات خاصة وروابط موقعة قصيرة العمر ووصول متحقق من الصلاحيات." } },
+  { emoji: "📜", size: "large", name: { en: "Contracts Control", ar: "التحكم في العقود" }, description: { en: "Obligations, milestones, approvals and renewal alerts.", ar: "الالتزامات والمعالم والاعتمادات وتنبيهات التجديد." } },
+  { emoji: "🏗️", size: "large", name: { en: "Construction Evidence", ar: "أدلة الإنشاءات" }, description: { en: "Progress, safety and handover records tied to each project.", ar: "سجلات التقدم والسلامة والتسليم مرتبطة بكل مشروع." } },
+  { emoji: "🩺", size: "small", name: { en: "Medical Coordination", ar: "التنسيق الطبي" }, description: { en: "Restricted, coordinator-only handling within the licensed scope. No clinical services implied.", ar: "معالجة مقيدة للمنسق فقط ضمن النطاق المرخص. لا يُقصد أي خدمات سريرية." } },
+  { emoji: "🌐", size: "small", name: { en: "Bilingual Operations", ar: "عمليات ثنائية اللغة" }, description: { en: "Arabic RTL and English LTR across web and mobile.", ar: "العربية RTL والإنجليزية LTR على الويب والجوال." } },
+  { emoji: "✅", size: "medium", name: { en: "Audit & Approvals", ar: "التدقيق والاعتمادات" }, description: { en: "Who did what, when — approvals as events, never silent edits.", ar: "من فعل ماذا ومتى — الاعتمادات كأحداث، أبداً تعديلات صامتة." } },
+  { emoji: "📈", size: "medium", name: { en: "Reports", ar: "التقارير" }, description: { en: "Permission-filtered reports with defined formulas and freshness.", ar: "تقارير مصفاة بالصلاحيات بصيغ وحداثة محددة." } },
+] as const;
+
+export const navContent = {
+  brand: { en: "VIVANTIA NOVA", ar: "فيفانتيا نوفا" },
+  login: { en: "Log in", ar: "تسجيل الدخول" },
+  openMenu: { en: "Open main menu", ar: "فتح القائمة الرئيسية" },
+  globalNav: { en: "Global", ar: "التنقل الرئيسي" },
+  announcement: { en: "Planned Saudi enterprise for 2027 — activities proposed until verified.", ar: "مؤسسة سعودية مخططة لعام ٢٠٢٧ — الأنشطة مقترحة حتى يتم التحقق منها." },
+  announcementCta: { en: "Our Business →", ar: "أعمالنا ←" },
+  items: {
+    "Our Business": { en: "Our Business", ar: "أعمالنا" },
+    Capabilities: { en: "Capabilities", ar: "القدرات" },
+    FAQ: { en: "FAQ", ar: "الأسئلة الشائعة" },
+    Contact: { en: "Contact", ar: "تواصل معنا" },
+    "VIVANTIA NOVA ONE": { en: "VIVANTIA NOVA ONE", ar: "فيفانتيا نوفا ون" },
+    Dispatch: { en: "Dispatch", ar: "الإرسال" },
+    Driver: { en: "Driver", ar: "السائق" },
+    Settings: { en: "Settings", ar: "الإعدادات" },
+  } as Record<string, Localized>,
 };

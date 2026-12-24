@@ -8,6 +8,8 @@ import {
 import { cn } from "../../client/utils";
 import { Feature } from "./Features";
 import { SectionTitle } from "./SectionTitle";
+import { useLang } from "../../auth/useLang";
+import { capabilitiesSection, featureItems } from "../landingContent";
 
 export interface GridFeature extends Omit<Feature, "icon"> {
   icon?: React.ReactNode;
@@ -19,19 +21,26 @@ export interface GridFeature extends Omit<Feature, "icon"> {
 }
 
 interface FeaturesGridProps {
-  features: GridFeature[];
+  features?: GridFeature[];
   className?: string;
 }
 
-export function FeaturesGrid({ features, className = "" }: FeaturesGridProps) {
+// VIVANTIA NOVA: bilingual heading/items from landingContent (clone
+// structure/classes unchanged). `features` prop kept for compat.
+export function FeaturesGrid({ features: _features, className = "" }: FeaturesGridProps) {
+  const [lang] = useLang();
+  const features: GridFeature[] = featureItems.map((f) => ({
+    name: f.name[lang], description: f.description[lang], emoji: f.emoji,
+    href: "#features", size: f.size,
+  }));
   return (
     <div
       className="mx-auto my-16 flex max-w-7xl flex-col gap-4 md:my-24 lg:my-40"
       id="features"
     >
       <SectionTitle
-        title="Features"
-        description="These are some of the features of the product."
+        title={capabilitiesSection.title[lang]}
+        description={capabilitiesSection.intro[lang]}
       />
       <div
         className={cn(
