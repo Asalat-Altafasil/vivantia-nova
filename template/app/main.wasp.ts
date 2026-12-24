@@ -17,6 +17,15 @@ import { ContactPage } from "./src/landing-page/pages/ContactPage" with { type: 
 import { PrivacyPage } from "./src/landing-page/pages/PrivacyPage" with { type: "ref" };
 import { TermsPage } from "./src/landing-page/pages/TermsPage" with { type: "ref" };
 import { seedMockUsers } from "./src/server/scripts/dbSeeds" with { type: "ref" };
+import { OneDashboardPage } from "./src/one/OneDashboardPage" with { type: "ref" };
+import { DispatchBoardPage } from "./src/one/DispatchBoardPage" with { type: "ref" };
+import { DriverFieldPage } from "./src/one/DriverFieldPage" with { type: "ref" };
+import { AdminAuditPage } from "./src/one/AdminAuditPage" with { type: "ref" };
+import { ShipmentDetailPage } from "./src/one/ShipmentDetailPage" with { type: "ref" };
+import { PublicTrackingPage } from "./src/one/PublicTrackingPage" with { type: "ref" };
+import { ContractsCoordinatorPage } from "./src/one/DivisionPrototypePage" with { type: "ref" };
+import { ConstructionCoordinatorPage } from "./src/one/DivisionPrototypePage" with { type: "ref" };
+import { MedicalCoordinatorPage } from "./src/one/DivisionPrototypePage" with { type: "ref" };
 
 import { adminSpec } from "./src/admin/admin.wasp";
 import { analyticsSpec } from "./src/analytics/analytics.wasp";
@@ -62,6 +71,19 @@ export default app({
     route("ContactRoute", "/contact", page(ContactPage), { prerender: true }),
     route("PrivacyRoute", "/privacy", page(PrivacyPage), { prerender: true }),
     route("TermsRoute", "/terms", page(TermsPage), { prerender: true }),
+    // VIVANTIA NOVA ONE prototypes (planned platform, fictional DEMO data).
+    // Internal pages: authRequired, never prerendered. Public tracking is
+    // public but rate-limit/abuse controls are still owed before launch.
+    // Uncompiled: full wasp build still unverified.
+    route("OneDashboardRoute", "/one", page(OneDashboardPage, { authRequired: true }), { prerender: false }),
+    route("DispatchRoute", "/dispatch", page(DispatchBoardPage, { authRequired: true }), { prerender: false }),
+    route("DriverRoute", "/driver", page(DriverFieldPage, { authRequired: true }), { prerender: false }),
+    route("AdminAuditRoute", "/admin/audit", page(AdminAuditPage, { authRequired: true }), { prerender: false }),
+    route("ShipmentDetailRoute", "/one/shipments/:ref", page(ShipmentDetailPage, { authRequired: true }), { prerender: false }),
+    route("ContractsCoordinatorRoute", "/one/contracts", page(ContractsCoordinatorPage, { authRequired: true }), { prerender: false }),
+    route("ConstructionCoordinatorRoute", "/one/construction", page(ConstructionCoordinatorPage, { authRequired: true }), { prerender: false }),
+    route("MedicalCoordinatorRoute", "/one/medical", page(MedicalCoordinatorPage, { authRequired: true }), { prerender: false }),
+    route("PublicTrackingRoute", "/track", page(PublicTrackingPage), { prerender: true }),
     route("NotFoundRoute", "*", page(NotFoundPage)),
     authSpec,
     userSpec,
