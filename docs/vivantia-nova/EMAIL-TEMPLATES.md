@@ -1,7 +1,10 @@
 # Email templates — VIVANTIA NOVA / فيفانتيا نوفا (Stage 4)
 
-Status: PROPOSED copy. Not wired into `src/auth/email-and-pass/emails.ts`
-yet; full Wasp build UNVERIFIED (npm ECONNRESET, 2026-12-23). Sender name,
+Status: PROPOSED copy, WIRED into staged
+`src/auth/email-and-pass/emails.ts` (verify/reset exported with Wasp's
+signatures; invite helper exported, not wired — Wasp has no invite hook
+in this template). Full Wasp build UNVERIFIED (npm ECONNRESET,
+2026-12-23); emails not sent/rendered in a mail client. Sender name,
 sender address and domain are **REQUIRED** facts — do not send from a
 placeholder. Per ADR-004 (PROPOSED): email auth baseline, MFA for admins,
 no social-login claim.
@@ -10,14 +13,18 @@ Rules for every template:
 - Subject lines carry nothing sensitive: no record details, no division
   case data, and **never medical information** (Restricted,
   coordinator-only; never in email subjects or bodies).
-- Header logo alt text must be legible with images blocked: explicit
-  colour (`#f5f7fa` on dark green `#012a1c`, or ink on light), explicit
-  font-size, never clipped (earlier alt-text defect, fixed 2026-12-18).
+- Header is styled TEXT (no image), so it is legible with images
+  blocked — no alt text to clip; explicit colours (`#f5f7fa` on dark
+  green `#012a1c`) and font-size (earlier alt-text defect, 2026-12-18).
+  If a logo image is added later, its alt text must meet the same rule.
   Deep gold `#d19841` is never small text on light (AA fail); use
   `--gold-text #8a5a12` on light backgrounds.
 - Plain-text part always included; link shown in full in text part.
-- One language per send, matching the user's chosen language; `dir="rtl"`
-  and `lang="ar"` on the Arabic HTML part.
+- One language per send is the target, matching the user's chosen
+  language; `dir="rtl"` and `lang="ar"` on the Arabic HTML part. Until
+  a stored user language can be passed to Wasp's email-content
+  functions (they receive only the link), each email carries English
+  then Arabic — see `AUTH-FORM-I18N-DESIGN.md`.
 - Links expire; copy says so without inventing an expiry duration
   (duration = REQUIRED config decision).
 

@@ -1,0 +1,146 @@
+// VIVANTIA NOVA — Prisma schema DRAFT (Stages 6/7 design, PROPOSED).
+// NOT APPLIED. This file is a .txt on purpose: it is not schema.prisma, no
+// migration exists, and nothing here is deployed. Apply only after ADR-002
+// (database/hosting) and Stage 6/7 designs are approved by mu, then merge
+// into template/app/schema.prisma alongside Wasp's User entity and run the
+// real Prisma/Wasp migration flow where installs work.
+// Validation: syntax eyeballed against Prisma docs conventions only —
+// prisma CLI was NOT run (no install; npm registry ECONNRESET 2026-12-23).
+//
+// Alignment: roles/divisions/states/audit types mirror
+// template/app/src/logistics/{rbac,shipment,audit}.ts exactly.
+// Cross-division fleet assignment is UNDECIDED (shared / division-locked /
+// coordinator override + audit) — deliberately NO fleet guard, vehicle, or
+// driver-assignment constraint is modelled until mu decides.
+// Medical: `isMedicalRestricted` flags records whose detail is Restricted
+// and coordinator-only; the detail itself is NOT modelled here and must
+// never appear in notifications, exports, or audit summaries.
+
+enum DivisionCode {
+  LOGISTICS
+  MEDICAL
+  CONSTRUCTION
+  CONTRACTS
+}
+
+enum RoleCode {
+  OWNER_ADMIN
+  COORDINATOR
+  MEDICAL_COORDINATOR
+  DISPATCHER
+  DRIVER
+  CONTRACTS_MANAGER
+  VIEWER_AUDITOR
+}
+
+// Canonical states (Ultra Pack 15). "Approved" is an APPROVAL_GRANTED audit
+// event moving DRAFT -> READY, never a state.
+enum ShipmentState {
+  DRAFT
+  READY
+  ASSIGNED
+  DISPATCHED
+  PICKED_UP
+  IN_TRANSIT
+  DELIVERED
+  EXCEPTION
+  ON_HOLD
+  CANCELLED
+}
+
+enum AuditEventType {
+  SHIPMENT_CREATED
+  APPROVAL_GRANTED
+  STATUS_CHANGED
+  ASSIGNMENT_CHANGED
+  EXCEPTION_RAISED
+  MEDICAL_RECORD_ACCESSED
+  MEDICAL_RECORD_UPDATED
+  DOCUMENT_ACCESSED
+  EXPORT_GENERATED
+  ROLE_GRANTED
+  ROLE_REVOKED
+  SIGN_IN
+}
+
+model Organization {
+  id        String     @id @default(cuid())
+  // Legal name / CR details: REQUIRED from mu — never invented here.
+  legalName String?
+  createdAt DateTime   @default(now()) // stored UTC
+  updatedAt DateTime   @updatedAt
+  divisions Division[]
+  userRoles UserRole[]
+  shipments Shipment[]
+}
+
+model Division {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  code           DivisionCode
+  // Divisions are proposed/planned until mu confirms active scope (Gate 1).
+  isOperating    Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  userRoles      UserRole[]
+  shipments      Shipment[]
+
+  @@unique([organizationId, code])
+}
+
+// Links a Wasp User (existing entity in schema.prisma, not redefined here)
+// to a role, optionally scoped to one division. divisionId null means
+// organisation-wide — grant sparingly; RBAC checks fail closed in code.
+model UserRole {
+  id             String        @id @default(cuid())
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id])
+  userId         String // FK to Wasp User.id, added when merging the draft
+  role           RoleCode
+  divisionId     String?
+  division       Division?     @relation(fields: [divisionId], references: [id])
+  grantedById    String // actor who granted; audited as ROLE_GRANTED
+  createdAt      DateTime      @default(now())
+  revokedAt      DateTime? // soft-revoke; audited as ROLE_REVOKED
+
+  @@index([organizationId, userId])
+  @@index([divisionId])
+}
+
+model Shipment {
+  id                  String        @id @default(cuid())
+  organizationId      String
+  organization        Organization  @relation(fields: [organizationId], references: [id])
+  divisionId          String
+  division            Division      @relation(fields: [divisionId], references: [id])
+  reference           String // human reference; format REQUIRED from operations
+  state               ShipmentState @default(DRAFT)
+  // Restricted flag only — medical detail lives outside this model, under
+  // Medical Coordinator access, and is never exported/notified (Stage 6/8).
+  isMedicalRestricted Boolean       @default(false)
+  createdById         String
+  createdAt           DateTime      @default(now()) // UTC
+  updatedAt           DateTime      @updatedAt
+  auditEvents         AuditEvent[]
+
+  @@unique([organizationId, reference])
+  @@index([divisionId, state])
+}
+
+// Append-only. Written in the same transaction as the change it records.
+// summary must never contain medical details (enforced in audit.ts).
+model AuditEvent {
+  id             String         @id @default(cuid())
+  organizationId String
+  type           AuditEventType
+  actorId        String // never a shared account
+  entityType     String
+  entityId       String
+  shipmentId     String?
+  shipment       Shipment?      @relation(fields: [shipmentId], references: [id])
+  summary        String
+  occurredAt     DateTime       @default(now()) // UTC; backdating rejected in code
+
+  @@index([organizationId, occurredAt])
+  @@index([entityType, entityId])
+}
