@@ -32,6 +32,36 @@ Arabic pairs 78/78 in landingContent, isolated strict tsc exit 0 with
 stubs (probe exit 2), logistics tests 45/45. Wasp build still UNVERIFIED.
 
 
+V16 (2026-12-24, in-stack only, staged locally, NOT pushed): bilingual
+Footer staged React copy matching clone structure/classes/props (headings/
+brand/note from landingContent footerContent 16/16 Arabic; footerNavigation
+hrefs now wired Stage 5/ONE routes only, no demo links; contact REQUIRED);
+ONE app shell src/one/OneShell.tsx+shellContent.ts following template admin
+layout conventions (sidebar/NavLink active classes, mobile overlay, EN/AR
+RTL; medical link Medical-Coordinator-only, audit link audit:read roles —
+link hiding only, server RBAC remains the gate; ONE pages not yet wrapped
+in shell); fictional demo seed src/logistics/seedDemo.ts (DEMO-001..007 +
+audit, medical flag-only, loader refuses unless environment "local-demo"
+explicit) + seedDemo.test.ts — suite 48/48; ENV-EXAMPLE-ADDITIONS.md
+(names/REQUIRED only, no secrets: VN_FLEET_POLICY REQUIRED mu decision,
+VN_EMAIL_FROM/PROVIDER REQUIRED, payments/AI/social stay unset per ADRs).
+Isolated strict tsc exit 0 with stubs (probe exit 2; one real ctx type
+error found+fixed), imports 0 missing. Wasp build still UNVERIFIED.
+
+V17 (2026-12-24, in-stack only, staged locally, NOT pushed): ONE internal
+pages wrapped in OneShell (dashboard/dispatch/driver/admin-audit/shipment
+detail/settings + contracts/construction/medical division pages; demo role
+per page until auth wiring resolves role from DB; public /track + /request
+deliberately NOT wrapped); Prisma demo seed src/logistics/seedDemoPrisma.ts
+guarded local-demo only (VN_DEMO_SEED_ENV + explicit option + production
+refusal, structural Prisma subset, UNCOMPILED, not wired into package.json)
++ tests — suite 50/50; .env.server/.env.client example staged copies =
+clone + appended VN additions only (VN_FLEET_POLICY/EMAIL/ORG REQUIRED,
+demo-seed guard, payments/AI/social stay unset per ADRs, no secrets);
+e2e vivantiaOneTests.spec.ts (auth gate redirects, public track/request,
+authenticated shell checks fixme owed seeded user) written NOT run.
+Isolated strict tsc exit 0 with stubs (probe exit 2). Wasp build UNVERIFIED.
+
 | Stage | Status | Evidence / what exists | Gate — what mu decides next |
 |---|---|---|---|
 | 0 Repository Audit (read-only) | IN REVIEW | Repo cloned read-only; HEAD `1d0ecd8`; app root `template/app` (`main.wasp.ts`, `schema.prisma`); Node 26.15.1; MIT licence; landing modules mapped in `../README.md`. KEEP: landing structure, auth, Prisma. ADAPT: branding/RTL/content. DISABLE (proposed): billing, AI demo, fake testimonials/pricing. REMOVE: none yet. | Approve audit + keep/adapt/disable list |

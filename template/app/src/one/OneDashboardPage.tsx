@@ -8,6 +8,7 @@ import {
 } from "../logistics/shipment";
 import { useLang } from "../auth/useLang";
 import { demoShipments, oneContent } from "./oneContent";
+import { OneShell } from "./OneShell";
 
 export function OneDashboardPage() {
   const [lang, toggleLang] = useLang();
@@ -17,6 +18,7 @@ export function OneDashboardPage() {
     demoShipments.filter((s) => s.state === state).length;
 
   return (
+    <OneShell role="COORDINATOR">
     <div className="min-h-screen bg-[#f7f5ef] text-[#10231b]">
       <header className="bg-[#012a1c] px-6 py-5 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4">
@@ -101,5 +103,6 @@ export function OneDashboardPage() {
         </footer>
       </main>
     </div>
+      </OneShell>
   );
 }

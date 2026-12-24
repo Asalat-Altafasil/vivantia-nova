@@ -32,15 +32,22 @@ export const faqs = [
   { id: 4, question: "How do I contact the company? · كيف أتواصل مع الشركة؟", answer: "Real contact details are REQUIRED placeholders until supplied.", href: "#faq" },
 ];
 
+// V16: names are keys into footerContent.items (landingContent.ts) for
+// EN/AR rendering in Footer; hrefs are the wired Stage 5 / ONE routes only.
 export const footerNavigation = {
   app: [
-    { name: "Our Business · أعمالنا", href: "#divisions" },
-    { name: "VIVANTIA NOVA ONE", href: "#one" },
+    { name: "Our Business", href: "/divisions" },
+    { name: "Logistics", href: "/logistics" },
+    { name: "Medical", href: "/medical" },
+    { name: "Construction", href: "/construction" },
+    { name: "Contracts", href: "/contracts" },
+    { name: "VIVANTIA NOVA ONE", href: "/one" },
   ],
   company: [
-    { name: "FAQ · الأسئلة الشائعة", href: "#faq" },
-    { name: "Privacy — legal review required", href: "#" },
-    { name: "Terms — legal review required", href: "#" },
+    { name: "About", href: "/about" },
+    { name: "Contact", href: "/contact" },
+    { name: "Privacy", href: "/privacy" },
+    { name: "Terms", href: "/terms" },
   ],
 };
 

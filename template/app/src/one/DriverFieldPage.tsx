@@ -5,12 +5,14 @@ import { useLang } from "../auth/useLang";
 import { canRoleTransitionTo, ROLE_LABELS } from "../logistics/rbac";
 import { SHIPMENT_STATE_LABELS, allowedNextStates } from "../logistics/shipment";
 import { demoDriverJobs, driverContent } from "./driverContent";
+import { OneShell } from "./OneShell";
 
 export function DriverFieldPage() {
   const [lang, toggleLang] = useLang();
   const t = (s: { en: string; ar: string }) => s[lang];
   const c = driverContent;
   return (
+    <OneShell role="DRIVER">
     <div className="min-h-screen bg-[#f7f5ef] text-[#10231b]">
       <header className="bg-[#012a1c] px-6 py-5 text-white">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-4">
@@ -68,5 +70,6 @@ export function DriverFieldPage() {
         <footer className="mt-12 border-t border-[#ddd6c4] pt-6 text-sm text-[#5b6b62]">{t(c.footer)}</footer>
       </main>
     </div>
+      </OneShell>
   );
 }

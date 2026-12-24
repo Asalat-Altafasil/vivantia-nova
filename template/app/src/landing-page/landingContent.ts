@@ -192,3 +192,30 @@ export const navContent = {
     Settings: { en: "Settings", ar: "الإعدادات" },
   } as Record<string, Localized>,
 };
+
+export const footerContent = {
+  heading: { en: "Footer", ar: "تذييل الصفحة" },
+  brand: { en: "VIVANTIA NOVA", ar: "فيفانتيا نوفا" },
+  note: {
+    en: "Planned Saudi enterprise for 2027 — activities proposed until verified against the actual commercial registration and licences.",
+    ar: "مؤسسة سعودية مخططة لعام ٢٠٢٧ — الأنشطة مقترحة حتى يتم التحقق منها مقابل السجل التجاري والتراخيص الفعلية.",
+  },
+  contactRequired: {
+    en: "Contact details: REQUIRED — not yet supplied.",
+    ar: "بيانات التواصل: مطلوبة — لم يتم تزويدها بعد.",
+  },
+  appHeading: { en: "Explore", ar: "استكشف" },
+  companyHeading: { en: "Company", ar: "الشركة" },
+  items: {
+    "Our Business": { en: "Our Business", ar: "أعمالنا" },
+    Logistics: { en: "Logistics", ar: "الخدمات اللوجستية" },
+    Medical: { en: "Medical", ar: "القطاع الطبي" },
+    Construction: { en: "Construction", ar: "الإنشاءات" },
+    Contracts: { en: "Contracts", ar: "العقود" },
+    "VIVANTIA NOVA ONE": { en: "VIVANTIA NOVA ONE", ar: "فيفانتيا نوفا ون" },
+    About: { en: "About", ar: "من نحن" },
+    Contact: { en: "Contact", ar: "تواصل معنا" },
+    Privacy: { en: "Privacy — legal review required", ar: "الخصوصية — تتطلب مراجعة قانونية" },
+    Terms: { en: "Terms — legal review required", ar: "الشروط — تتطلب مراجعة قانونية" },
+  } as Record<string, Localized>,
+};

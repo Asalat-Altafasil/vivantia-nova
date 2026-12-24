@@ -1,16 +1,19 @@
 // Shared division coordinator prototype shell (DEMO, planned workspace).
 import { useLang } from "../auth/useLang";
+import type { Role } from "../logistics/rbac";
+import { OneShell } from "./OneShell";
 import {
   contractsContent, constructionContent, medicalContent, divisionShared,
 } from "./divisionContent";
 
 type DivisionContent = typeof contractsContent;
 
-function DivisionPrototype({ content }: { content: DivisionContent }) {
+function DivisionPrototype({ content, role }: { content: DivisionContent; role: Role }) {
   const [lang, toggleLang] = useLang();
   const t = (s: { en: string; ar: string }) => s[lang];
   const c = divisionShared;
   return (
+    <OneShell role={role}>
     <div className="min-h-screen bg-[#f7f5ef] text-[#10231b]">
       <header className="bg-[#012a1c] px-6 py-5 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4">
@@ -57,15 +60,16 @@ function DivisionPrototype({ content }: { content: DivisionContent }) {
         <footer className="mt-12 border-t border-[#ddd6c4] pt-6 text-sm text-[#5b6b62]">{t(c.footer)}</footer>
       </main>
     </div>
+    </OneShell>
   );
 }
 
 export function ContractsCoordinatorPage() {
-  return <DivisionPrototype content={contractsContent} />;
+  return <DivisionPrototype content={contractsContent} role="CONTRACTS_MANAGER" />;
 }
 export function ConstructionCoordinatorPage() {
-  return <DivisionPrototype content={constructionContent} />;
+  return <DivisionPrototype content={constructionContent} role="COORDINATOR" />;
 }
 export function MedicalCoordinatorPage() {
-  return <DivisionPrototype content={medicalContent} />;
+  return <DivisionPrototype content={medicalContent} role="MEDICAL_COORDINATOR" />;
 }

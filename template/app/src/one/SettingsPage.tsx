@@ -5,6 +5,7 @@
 import { useState, type FormEvent } from "react";
 import { useLang } from "../auth/useLang";
 import { settingsContent } from "./settingsContent";
+import { OneShell } from "./OneShell";
 
 export function SettingsPage() {
   const [lang, toggleLang] = useLang();
@@ -22,6 +23,7 @@ export function SettingsPage() {
   }
 
   return (
+    <OneShell role="COORDINATOR">
     <div className="min-h-screen bg-[#f7f5ef] text-[#10231b]">
       <header className="bg-[#012a1c] px-6 py-5 text-white">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-4">
@@ -116,5 +118,6 @@ export function SettingsPage() {
         </footer>
       </main>
     </div>
+      </OneShell>
   );
 }

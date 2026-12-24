@@ -9,3 +9,4 @@ export * from "./validate";
 export * from "./operations";
 export * from "./documents";
 export * from "./kpis";
+export * from "./seedDemo";

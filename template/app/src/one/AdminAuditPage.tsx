@@ -4,6 +4,7 @@ import { useLang } from "../auth/useLang";
 import { isMedicalAuditEvent, type AuditEvent } from "../logistics/audit";
 import { ROLE_LABELS } from "../logistics/rbac";
 import { adminContent, demoAuditEvents } from "./adminContent";
+import { OneShell } from "./OneShell";
 
 export function AdminAuditPage() {
   const [lang, toggleLang] = useLang();
@@ -14,6 +15,7 @@ export function AdminAuditPage() {
   );
   const hiddenCount = demoAuditEvents.length - visible.length;
   return (
+    <OneShell role="OWNER_ADMIN">
     <div className="min-h-screen bg-[#f7f5ef] text-[#10231b]">
       <header className="bg-[#012a1c] px-6 py-5 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4">
@@ -58,5 +60,6 @@ export function AdminAuditPage() {
         <footer className="mt-12 border-t border-[#ddd6c4] pt-6 text-sm text-[#5b6b62]">{t(c.footer)}</footer>
       </main>
     </div>
+      </OneShell>
   );
 }

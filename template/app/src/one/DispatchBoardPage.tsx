@@ -16,6 +16,7 @@ import {
   dispatchContent,
   type DemoDispatchShipment,
 } from "./dispatchContent";
+import { OneShell } from "./OneShell";
 
 const ROLE = "DISPATCHER" as const;
 // Demo actor belongs to Logistics; cross-division records fail closed.
@@ -97,6 +98,7 @@ export function DispatchBoardPage() {
   );
 
   return (
+    <OneShell role="DISPATCHER">
     <div className="min-h-screen bg-[#f7f5ef] text-[#10231b]">
       <header className="bg-[#012a1c] px-6 py-5 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4">
@@ -151,5 +153,6 @@ export function DispatchBoardPage() {
         </footer>
       </main>
     </div>
+      </OneShell>
   );
 }

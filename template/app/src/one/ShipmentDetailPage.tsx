@@ -8,6 +8,7 @@ import { useLang } from "../auth/useLang";
 import { can, canRoleTransitionTo, ROLE_LABELS, type Role } from "../logistics/rbac";
 import { SHIPMENT_STATE_LABELS, allowedNextStates } from "../logistics/shipment";
 import { demoShipmentDetail, shipmentDetailContent } from "./shipmentDetailContent";
+import { OneShell } from "./OneShell";
 
 const DEMO_ROLES: readonly Role[] = ["COORDINATOR", "DISPATCHER", "MEDICAL_COORDINATOR"];
 
@@ -26,6 +27,7 @@ export function ShipmentDetailPage() {
     medicalRestricted: true,
   });
   return (
+    <OneShell role="COORDINATOR">
     <div className="min-h-screen bg-[#f7f5ef] text-[#10231b]">
       <header className="bg-[#012a1c] px-6 py-5 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4">
@@ -142,5 +144,6 @@ export function ShipmentDetailPage() {
         <footer className="mt-12 border-t border-[#ddd6c4] pt-6 text-sm text-[#5b6b62]">{t(c.footer)}</footer>
       </main>
     </div>
+      </OneShell>
   );
 }
