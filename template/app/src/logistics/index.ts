@@ -10,3 +10,5 @@ export * from "./operations";
 export * from "./documents";
 export * from "./kpis";
 export * from "./seedDemo";
+export * from "./actor";
+export * from "./rateLimit";

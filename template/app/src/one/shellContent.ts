@@ -21,6 +21,7 @@ export const shellContent = {
     construction: { en: "Construction", ar: "الإنشاءات" },
     medical: { en: "Medical Coordination", ar: "التنسيق الطبي" },
     audit: { en: "Audit", ar: "التدقيق" },
+    users: { en: "Users & Roles", ar: "المستخدمون والأدوار" },
     settings: { en: "Settings", ar: "الإعدادات" },
     website: { en: "Website", ar: "الموقع" },
   } as Record<string, Localized>,

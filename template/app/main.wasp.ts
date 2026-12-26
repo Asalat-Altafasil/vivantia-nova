@@ -21,13 +21,14 @@ import { OneDashboardPage } from "./src/one/OneDashboardPage" with { type: "ref"
 import { DispatchBoardPage } from "./src/one/DispatchBoardPage" with { type: "ref" };
 import { DriverFieldPage } from "./src/one/DriverFieldPage" with { type: "ref" };
 import { AdminAuditPage } from "./src/one/AdminAuditPage" with { type: "ref" };
+import { AdminUsersPage } from "./src/one/AdminUsersPage" with { type: "ref" };
 import { ShipmentDetailPage } from "./src/one/ShipmentDetailPage" with { type: "ref" };
 import { PublicTrackingPage } from "./src/one/PublicTrackingPage" with { type: "ref" };
 import { ContractsCoordinatorPage } from "./src/one/DivisionPrototypePage" with { type: "ref" };
 import { ConstructionCoordinatorPage } from "./src/one/DivisionPrototypePage" with { type: "ref" };
 import { MedicalCoordinatorPage } from "./src/one/DivisionPrototypePage" with { type: "ref" };
 import { IntakePage } from "./src/one/IntakePage" with { type: "ref" };
-import { SettingsPage } from "./src/one/SettingsPage" with { type: "ref" };
+import { SettingsPage as OneSettingsPage } from "./src/one/SettingsPage" with { type: "ref" };
 
 import { adminSpec } from "./src/admin/admin.wasp";
 import { analyticsSpec } from "./src/analytics/analytics.wasp";
@@ -82,13 +83,14 @@ export default app({
     route("DispatchRoute", "/dispatch", page(DispatchBoardPage, { authRequired: true }), { prerender: false }),
     route("DriverRoute", "/driver", page(DriverFieldPage, { authRequired: true }), { prerender: false }),
     route("AdminAuditRoute", "/admin/audit", page(AdminAuditPage, { authRequired: true }), { prerender: false }),
+    route("OneAdminUsersRoute", "/one/users", page(AdminUsersPage, { authRequired: true }), { prerender: false }),
     route("ShipmentDetailRoute", "/one/shipments/:ref", page(ShipmentDetailPage, { authRequired: true }), { prerender: false }),
     route("ContractsCoordinatorRoute", "/one/contracts", page(ContractsCoordinatorPage, { authRequired: true }), { prerender: false }),
     route("ConstructionCoordinatorRoute", "/one/construction", page(ConstructionCoordinatorPage, { authRequired: true }), { prerender: false }),
     route("MedicalCoordinatorRoute", "/one/medical", page(MedicalCoordinatorPage, { authRequired: true }), { prerender: false }),
     route("PublicTrackingRoute", "/track", page(PublicTrackingPage), { prerender: true }),
     route("IntakeRoute", "/request", page(IntakePage), { prerender: true }),
-    route("SettingsRoute", "/one/settings", page(SettingsPage, { authRequired: true }), { prerender: false }),
+    route("SettingsRoute", "/one/settings", page(OneSettingsPage, { authRequired: true }), { prerender: false }),
     route("NotFoundRoute", "*", page(NotFoundPage)),
     authSpec,
     userSpec,

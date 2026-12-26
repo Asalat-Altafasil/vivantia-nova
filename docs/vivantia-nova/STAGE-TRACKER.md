@@ -62,6 +62,18 @@ e2e vivantiaOneTests.spec.ts (auth gate redirects, public track/request,
 authenticated shell checks fixme owed seeded user) written NOT run.
 Isolated strict tsc exit 0 with stubs (probe exit 2). Wasp build UNVERIFIED.
 
+V18 (2026-12-25, in-stack only, staged locally, NOT pushed): auth actor
+resolution src/logistics/actor.ts (UserRole grants -> Actor, fail closed:
+unauthenticated/no/revoked/ambiguous/unknown role-division/medical
+mis-scoped all null) wired into operationsServer resolveActor (findMany +
+pure resolver, 401/403); rate-limit/abuse policy src/logistics/rateLimit.ts
+(pure sliding window /track 20/10min, /request 5/60min PROPOSED, generic
+bilingual block message, capped backoff; no store wired); admin users/roles
+prototype src/one/AdminUsersPage.tsx+adminUsersContent.ts bilingual in
+OneShell, DEMO grants, actions disabled, route /admin/users authRequired
+(+2 lines main.wasp.ts), shell users link OWNER_ADMIN only. Tests 58/58,
+strict tsc exit 0 on new pure modules. Wasp build UNVERIFIED.
+
 | Stage | Status | Evidence / what exists | Gate — what mu decides next |
 |---|---|---|---|
 | 0 Repository Audit (read-only) | IN REVIEW | Repo cloned read-only; HEAD `1d0ecd8`; app root `template/app` (`main.wasp.ts`, `schema.prisma`); Node 26.15.1; MIT licence; landing modules mapped in `../README.md`. KEEP: landing structure, auth, Prisma. ADAPT: branding/RTL/content. DISABLE (proposed): billing, AI demo, fake testimonials/pricing. REMOVE: none yet. | Approve audit + keep/adapt/disable list |

@@ -51,33 +51,38 @@ import {
   type OperationsStore,
   type ShipmentRecord,
 } from "./operations";
-import { can, DIVISIONS, ROLES, type Division, type Role } from "./rbac";
+import { resolveActorFromGrants } from "./actor";
+import { can, DIVISIONS, type Division } from "./rbac";
 import { searchShipments } from "./search";
 import { SHIPMENT_STATES, type ShipmentState } from "./shipment";
 
 // REQUIRED config, no default: set only from mu's fleet-policy decision.
 const FLEET_POLICY: FleetPolicy | undefined = undefined;
 
+type ShipmentPayload = { [key: string]: string | number | boolean | undefined };
+type ResultPayload = { ok: boolean; record?: ShipmentPayload; error?: { code: string; messageEn: string; messageAr: string; validationJson?: string } };
+function toPayload(r: ShipmentRecord): ShipmentPayload { return { ...r }; }
+function resultPayload(r: OperationResult): ResultPayload {
+  return r.ok ? { ok: true, record: toPayload(r.record) } : { ok: false, error: { code: r.error.code, messageEn: r.error.message.en, messageAr: r.error.message.ar, validationJson: r.error.validation ? JSON.stringify(r.error.validation) : undefined } };
+}
 const divisionSchema = z.enum(DIVISIONS);
 const stateSchema = z.enum(SHIPMENT_STATES);
 
 async function resolveActor(context: {
   user?: { id: string } | null;
-  entities: { UserRole: { findFirst: (args: unknown) => Promise<unknown> } };
+  entities: { UserRole: { findMany: (args: any) => Promise<unknown> } };
 }): Promise<Actor> {
   if (!context.user) throw new HttpError(401, "Authentication required.");
-  const grant = (await context.entities.UserRole.findFirst({
+  const rows = (await context.entities.UserRole.findMany({
     where: { userId: context.user.id, revokedAt: null },
     include: { division: true },
-  })) as { role: Role; division: { code: Division } | null } | null;
-  if (!grant || !(ROLES as readonly string[]).includes(grant.role)) {
-    throw new HttpError(403, "No VIVANTIA NOVA role grant.");
-  }
-  return {
-    id: context.user.id,
-    role: grant.role,
-    division: grant.division?.code ?? null,
-  };
+  })) as { userId: string; role: string; division: { code: string } | null }[];
+  const resolved = resolveActorFromGrants(
+    context.user.id,
+    rows.map((r) => ({ userId: r.userId, role: r.role, divisionCode: r.division?.code ?? null })),
+  );
+  if (!resolved.ok) throw new HttpError(403, "No VIVANTIA NOVA role grant.");
+  return resolved.actor;
 }
 
 function toRecord(row: Record<string, unknown>): ShipmentRecord {
@@ -116,7 +121,7 @@ async function runHandler(
   };
   const result = run(store);
   if (!result.ok) return result;
-  await prisma.$transaction(async (tx: typeof prisma) => {
+  await prisma.$transaction(async (tx) => {
     if (pending) {
       const division = await tx.division.findFirstOrThrow({
         where: { code: pending.division },
@@ -169,13 +174,13 @@ const createSchema = z.object({
 
 export const createShipmentAction: CreateShipmentAction<
   z.infer<typeof createSchema>,
-  OperationResult
+  ResultPayload
 > = async (rawArgs, context) => {
   const args = ensureArgsSchemaOrThrowHttpError(createSchema, rawArgs);
   const actor = await resolveActor(context);
-  return runHandler(args.reference, (store) =>
+  return resultPayload(await runHandler(args.reference, (store) =>
     createShipment(store, actor, args),
-  );
+  ));
 };
 
 const transitionSchema = z.object({
@@ -186,7 +191,7 @@ const transitionSchema = z.object({
 
 export const transitionShipmentAction: TransitionShipmentAction<
   z.infer<typeof transitionSchema>,
-  OperationResult
+  ResultPayload
 > = async (rawArgs, context) => {
   const args = ensureArgsSchemaOrThrowHttpError(transitionSchema, rawArgs);
   const actor = await resolveActor(context);
@@ -200,7 +205,7 @@ export const transitionShipmentAction: TransitionShipmentAction<
       actor.role !== "MEDICAL_COORDINATOR") {
     throw new HttpError(404, "Shipment not found.");
   }
-  return result;
+  return resultPayload(result);
 };
 
 const assignSchema = z.object({
@@ -211,18 +216,18 @@ const assignSchema = z.object({
 
 export const assignShipmentAction: AssignShipmentAction<
   z.infer<typeof assignSchema>,
-  OperationResult
+  ResultPayload
 > = async (rawArgs, context) => {
   const args = ensureArgsSchemaOrThrowHttpError(assignSchema, rawArgs);
   const actor = await resolveActor(context);
   if (!FLEET_POLICY) {
     throw new HttpError(501, "Fleet policy undecided — REQUIRED from mu.");
   }
-  return runHandler(args.reference, (store) =>
+  return resultPayload(await runHandler(args.reference, (store) =>
     assignShipment(store, actor, args.reference, args, {
       fleetPolicy: FLEET_POLICY,
     }),
-  );
+  ));
 };
 
 async function visibleShipments(actor: Actor): Promise<ShipmentRecord[]> {
@@ -244,7 +249,7 @@ const searchSchema = z.object({
 
 export const getShipmentsQuery: GetShipmentsQuery<
   z.infer<typeof searchSchema>,
-  ShipmentRecord[]
+  ShipmentPayload[]
 > = async (rawArgs, context) => {
   const args = ensureArgsSchemaOrThrowHttpError(searchSchema, rawArgs);
   const actor = await resolveActor(context);
@@ -262,7 +267,7 @@ export const getShipmentsQuery: GetShipmentsQuery<
 
 export const getShipmentQuery: GetShipmentQuery<
   { reference: string },
-  ShipmentRecord
+  ShipmentPayload
 > = async (rawArgs, context) => {
   const { reference } = ensureArgsSchemaOrThrowHttpError(
     z.object({ reference: z.string().nonempty() }), rawArgs);
@@ -270,15 +275,15 @@ export const getShipmentQuery: GetShipmentQuery<
   const found = (await visibleShipments(actor)).find(
     (r) => r.reference === reference);
   if (!found) throw new HttpError(404, "Shipment not found.");
-  return found;
+  return toPayload(found);
 };
 
 export const getKpisQuery: GetKpisQuery<
   Record<string, never>,
-  ReturnType<typeof summarizeKpis>
+  { total: number; byState: { [key: string]: number }; byDivision: { [key: string]: number }; exceptionRate: number; completionRate: number; medicalExcluded: boolean }
 > = async (_rawArgs, context) => {
   const actor = await resolveActor(context);
-  return summarizeKpis(await visibleShipments(actor), actor.role, actor.division);
+  return { ...summarizeKpis(await visibleShipments(actor), actor.role, actor.division) };
 };
 
 export const getDocumentUrlQuery: GetDocumentUrlQuery<

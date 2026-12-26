@@ -50,6 +50,7 @@ const ITEMS: ShellItem[] = [
     icon: ScrollText,
     visible: (role) => hasPermission(role, "audit:read"),
   },
+  { key: "users", to: "/one/users", icon: ScrollText, visible: (role) => role === "OWNER_ADMIN" },
   { key: "settings", to: "/one/settings", icon: Settings, visible: () => true },
 ];
 
