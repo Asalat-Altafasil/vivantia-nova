@@ -1,7 +1,8 @@
 // VIVANTIA NOVA operations spec (V15) — template spec-file convention
-// (cf. src/user/user.wasp.ts). UNCOMPILED: wasp build still unverified;
-// requires schema.prisma additions applied via real migration, fleet
-// policy decided by mu (required config, no default), /track rate limits.
+// (cf. src/user/user.wasp.ts). wasp compile PASSED 2026-12-26 (Wasp 0.27,
+// Node 26.15.1); still requires schema.prisma additions applied via real
+// migration, fleet policy decided by mu (required config, no default),
+// and /track rate-limit wiring (adapter ready, key source owed).
 import { action, query, type Spec } from "@wasp/spec";
 
 import { createShipmentAction } from "./operationsServer" with { type: "ref" };

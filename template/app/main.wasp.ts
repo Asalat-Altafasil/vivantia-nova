@@ -16,7 +16,6 @@ import { ContractsPage } from "./src/landing-page/pages/ContractsPage" with { ty
 import { ContactPage } from "./src/landing-page/pages/ContactPage" with { type: "ref" };
 import { PrivacyPage } from "./src/landing-page/pages/PrivacyPage" with { type: "ref" };
 import { TermsPage } from "./src/landing-page/pages/TermsPage" with { type: "ref" };
-import { seedMockUsers } from "./src/server/scripts/dbSeeds" with { type: "ref" };
 import { OneDashboardPage } from "./src/one/OneDashboardPage" with { type: "ref" };
 import { DispatchBoardPage } from "./src/one/DispatchBoardPage" with { type: "ref" };
 import { DriverFieldPage } from "./src/one/DriverFieldPage" with { type: "ref" };
@@ -42,17 +41,16 @@ import { userSpec } from "./src/user/user.wasp";
 import { operationsSpec } from "./src/logistics/operations.wasp";
 
 export default app({
-  name: "OpenSaaS",
+  name: "VivantiaNova",
   wasp: { version: "^0.27.0" },
-  title: "My Open SaaS App",
+  title: "VIVANTIA NOVA | فيفانتيا نوفا — Progress. Connected.",
   head,
   auth: authConfig,
   db: {
-    // Run `wasp db seed` to seed the database with the seed functions below:
-    seeds: [
-      // Populates the database with a bunch of fake users to work with during development.
-      seedMockUsers,
-    ],
+    // No demo seeds: the template's fake-users seed was removed (V19).
+    // Guarded fictional demo data lives in src/logistics/seedDemo.ts
+    // (local-demo only) and is never wired as a db seed.
+    seeds: [],
   },
   client: {
     rootComponent: App,
@@ -78,7 +76,8 @@ export default app({
     // VIVANTIA NOVA ONE prototypes (planned platform, fictional DEMO data).
     // Internal pages: authRequired, never prerendered. Public tracking is
     // public but rate-limit/abuse controls are still owed before launch.
-    // Uncompiled: full wasp build still unverified.
+    // wasp compile PASSED 2026-12-26 (Wasp 0.27, Node 26.15.1);
+    // wasp build blocked only by the Dummy email sender (mu decision).
     route("OneDashboardRoute", "/one", page(OneDashboardPage, { authRequired: true }), { prerender: false }),
     route("DispatchRoute", "/dispatch", page(DispatchBoardPage, { authRequired: true }), { prerender: false }),
     route("DriverRoute", "/driver", page(DriverFieldPage, { authRequired: true }), { prerender: false }),

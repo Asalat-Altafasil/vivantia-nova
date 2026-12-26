@@ -16,7 +16,8 @@ set; the blockers below are real and none is waived by this document.
 | Stage 8 documents/notifications/reports design | IN REVIEW (design only) | Pending Stage 2 provider/region decisions |
 | Stage 9 CI workflow + quality plan | IN REVIEW (setup staged) | CI file not pushable by the GitHub App (workflows permission); first green run owed |
 | Stage 10 runbooks | IN REVIEW (procedures only) | No deployment; restore drill + rollback test NOT performed |
-| Full `wasp install && wasp build` | BLOCKED - INFORMATION REQUIRED | npm ECONNRESET in sandbox; verify locally/CI |
+| `wasp compile` | VERIFIED 2026-12-26 | Wasp 0.27 + Node 26.15.1, landed a23affc; re-passed with V19 overlay |
+| Full `wasp build` | BLOCKED - INFORMATION REQUIRED | Dummy email sender only; mu decides real sender/provider |
 
 ## ADR index
 ADR-001 stack (Wasp) · ADR-002 database/hosting (PG18, no region before

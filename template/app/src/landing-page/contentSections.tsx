@@ -18,12 +18,9 @@ export const features: GridFeature[] = [
   { name: "Reports · التقارير", description: "Permission-filtered reports with defined formulas and freshness.", emoji: "📈", href: "#features", size: "medium" },
 ];
 
-// Principles, not testimonials: no invented proof (playbook Stage 5).
-export const testimonials = [
-  { name: "Evidence first · الأدلة أولاً", role: "VIVANTIA NOVA principle", avatarSrc: "", socialUrl: "", quote: "Every claim carries its evidence — licence, test result, or labelled placeholder." },
-  { name: "Bilingual by design · ثنائية اللغة بالتصميم", role: "VIVANTIA NOVA principle", avatarSrc: "", socialUrl: "", quote: "Arabic and English are designed together, not translated afterwards." },
-  { name: "Privacy by default · الخصوصية افتراضياً", role: "VIVANTIA NOVA principle", avatarSrc: "", socialUrl: "", quote: "Sensitive information stays restricted — never in notifications or public forms." },
-];
+// Principles (components/Principles.tsx), not testimonials: no invented
+// proof (playbook Stage 5). Dead demo-shaped testimonials/examples
+// exports removed in V19 — nothing imported them.
 
 export const faqs = [
   { id: 1, question: "Is VIVANTIA NOVA operating today? · هل تعمل فيفانتيا نوفا اليوم؟", answer: "It is a planned Saudi enterprise for 2027. Activities, licences and contacts are proposed or REQUIRED placeholders until verified.", href: "#faq" },
@@ -50,13 +47,3 @@ export const footerNavigation = {
     { name: "Terms", href: "/terms" },
   ],
 };
-
-// The four divisions replace the demo "examples" carousel entries.
-// imageSrc: point at the supplied logo assets once copied into
-// src/client/static/ (see docs/STAGE-TRACKER.md, Stage 4).
-export const examples = [
-  { name: "VIVANTIA NOVA LOGISTICS · فيفانتيا نوفا للخدمات اللوجستية", description: "Company fleet, employed drivers, dispatch and delivery — first operating focus.", imageSrc: "", href: "#divisions" },
-  { name: "VIVANTIA NOVA MEDICAL · فيفانتيا نوفا للقطاع الطبي", description: "Restricted to the approved licensed scope. No clinical services implied.", imageSrc: "", href: "#divisions" },
-  { name: "VIVANTIA NOVA CONSTRUCTION · فيفانتيا نوفا للإنشاءات", description: "Construction coordination with documented progress and handover evidence.", imageSrc: "", href: "#divisions" },
-  { name: "VIVANTIA NOVA CONTRACTS · فيفانتيا نوفا للعقود", description: "Contract lifecycle, obligations, approvals and audit trail.", imageSrc: "", href: "#divisions" },
-];

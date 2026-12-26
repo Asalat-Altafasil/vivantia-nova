@@ -12,3 +12,4 @@ export * from "./kpis";
 export * from "./seedDemo";
 export * from "./actor";
 export * from "./rateLimit";
+export * from "./rateLimitStore";

@@ -317,7 +317,10 @@ export const publicTrackingQuery: PublicTrackingQuery<
   { reference: string },
   { status: { en: string; ar: string } | null }
 > = async (rawArgs) => {
-  // Rate-limit/abuse controls OWED before any public launch.
+  // Rate-limit adapter ready + tested (rateLimitStore.ts, V19) but NOT
+  // wired: handler context exposes no client IP, and keying by reference
+  // would store the protected identifier. Wire once a privacy-minimised
+  // key source exists (Stage 2); owed before any public launch.
   const { reference } = ensureArgsSchemaOrThrowHttpError(
     z.object({ reference: z.string().nonempty() }), rawArgs);
   const row = await prisma.shipment.findFirst({ where: { reference } });
