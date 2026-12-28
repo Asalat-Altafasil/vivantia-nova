@@ -1,9 +1,11 @@
 // Settings/profile prototype (Stage 4/6). Internal, authRequired route
-// /one/settings. Demo values only; nothing saved. Role/division are
+// /one/settings. Profile values are demo-only and nothing is saved to
+// an account; the language radios apply the shared device preference
+// immediately (V22, auth/useLang). Role/division are
 // admin-assigned and shown read-only; medical access stays
 // Medical-Coordinator-only.
 import { useState, type FormEvent } from "react";
-import { useLang } from "../auth/useLang";
+import { setLang, useLang } from "../auth/useLang";
 import { settingsContent } from "./settingsContent";
 import { OneShell } from "./OneShell";
 
@@ -75,11 +77,11 @@ export function SettingsPage() {
             <h2 className="text-xl font-bold">{t(c.languageTitle)}</h2>
             <div className="mt-4 flex flex-wrap gap-6">
               <label className="flex items-center gap-2">
-                <input type="radio" name="language" value="en" defaultChecked={lang === "en"} className="h-5 w-5" />
+                <input type="radio" name="language" value="en" checked={lang === "en"} onChange={() => setLang("en")} className="h-5 w-5" />
                 {t(c.englishLabel)}
               </label>
               <label className="flex items-center gap-2">
-                <input type="radio" name="language" value="ar" defaultChecked={lang === "ar"} className="h-5 w-5" />
+                <input type="radio" name="language" value="ar" checked={lang === "ar"} onChange={() => setLang("ar")} className="h-5 w-5" />
                 {t(c.arabicLabel)}
               </label>
             </div>

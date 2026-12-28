@@ -11,8 +11,8 @@ export const settingsContent = {
     ar: "ملفك ولغتك وتفضيلات الإشعارات.",
   },
   demoNotice: {
-    en: "Demo only: values are fictional and nothing is saved.",
-    ar: "تجريبي فقط: القيم خيالية ولا يُحفظ شيء.",
+    en: "Demo only: profile values are fictional and nothing is saved to an account. Your language choice applies immediately and is remembered on this device.",
+    ar: "تجريبي فقط: قيم الملف خيالية ولا يُحفظ شيء في أي حساب. اختيار اللغة يُطبَّق فوراً ويُحفظ على هذا الجهاز.",
   },
   profileTitle: { en: "Profile (demo)", ar: "الملف (تجريبي)" },
   nameLabel: { en: "Display name", ar: "الاسم المعروض" },
@@ -27,8 +27,8 @@ export const settingsContent = {
   },
   languageTitle: { en: "Language", ar: "اللغة" },
   languageNote: {
-    en: "Your saved language would also set the language of account emails (one language per email).",
-    ar: "لغتك المحفوظة ستحدد أيضاً لغة رسائل الحساب (لغة واحدة لكل رسالة).",
+    en: "This choice is remembered on this device and applies across the site and ONE. Saving it to your account — so account emails arrive in one language — is still to come.",
+    ar: "يُحفظ هذا الاختيار على هذا الجهاز ويُطبَّق في الموقع وONE. حفظه في حسابك — لتصل رسائل الحساب بلغة واحدة — ما زال قادماً.",
   },
   englishLabel: { en: "English", ar: "الإنجليزية" },
   arabicLabel: { en: "Arabic", ar: "العربية" },
@@ -46,8 +46,8 @@ export const settingsContent = {
   },
   saveButton: { en: "Save (demo)", ar: "حفظ (تجريبي)" },
   savedMessage: {
-    en: "Demo complete — nothing was saved.",
-    ar: "اكتمل التجريبي — لم يُحفظ شيء.",
+    en: "Demo complete — profile values were not saved. Your language choice is remembered on this device.",
+    ar: "اكتمل التجريبي — لم تُحفظ قيم الملف. اختيار اللغة محفوظ على هذا الجهاز.",
   },
   languageToggle: { en: "العربية", ar: "English" },
   footer: {

@@ -1,13 +1,12 @@
-import { LoginForm } from "wasp/client/auth";
 import { Link as WaspRouterLink, routes } from "wasp/client/router";
 import { AuthPageLayout } from "./AuthPageLayout";
 import { RedirectIfLoggedIn } from "./RedirectIfLoggedIn";
 import { authContent } from "./authContent";
 import { useLang } from "./useLang";
+import { VivantiaLoginForm } from "./VivantiaAuthForms";
 
-// VIVANTIA NOVA (Stage 4): bilingual shell copy around Wasp's LoginForm.
-// NOTE: LoginForm's internal labels are Wasp defaults (English) — localizing
-// them needs a custom form or Wasp i18n support; not claimed done.
+// VIVANTIA NOVA (Stage 4): custom bilingual form (Option B, V20) on Wasp's login action;
+// Wasp owns hashing/sessions. Reset/verify pages still use Wasp forms.
 // Social providers: none enabled in auth.wasp.ts (google/gitHub/discord
 // configs exist but are commented out) — ADR-004 decision for mu, kept as-is.
 export function LoginPage() {
@@ -38,7 +37,7 @@ export function LoginPage() {
         <p className="mb-4 rounded-xl border border-[#ebbb66] bg-[#fff8e6] px-3 py-2 text-sm text-[#10231b]" role="note">
           {t(c.internalNotice)}
         </p>
-        <LoginForm />
+        <VivantiaLoginForm lang={lang} />
         <br />
         <span className="text-sm font-medium text-gray-900 dark:text-gray-900">
           {t(c.login.noAccount)}{" "}

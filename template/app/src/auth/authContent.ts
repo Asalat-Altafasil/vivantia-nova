@@ -1,6 +1,6 @@
 // VIVANTIA NOVA / فيفانتيا نوفا — bilingual auth copy source (Stage 4).
-// PROPOSED copy, not yet wired into LoginPage/SignupPage (full Wasp build
-// UNVERIFIED, npm ECONNRESET 2026-12-23). Per ADR-004 (PROPOSED): email auth
+// PROPOSED copy, wired into login/signup (V20) and request-reset/
+// reset/verify (V21) custom forms; wasp compile passed 2026-12-26. Per ADR-004 (PROPOSED): email auth
 // baseline, MFA required for admins where supported, social providers only if
 // mu approves each one — so this copy makes NO social-login claim.
 // Medical information is Restricted/coordinator-only and never appears here.
@@ -75,6 +75,7 @@ export const authContent = {
     },
     emailLabel: { en: "Work email", ar: "البريد الإلكتروني للعمل" },
     submit: { en: "Send reset link", ar: "إرسال رابط إعادة التعيين" },
+    submitting: { en: "Sending…", ar: "جارٍ الإرسال…" },
     success: {
       // Deliberately identical whether or not the account exists
       // (no record-existence leak, ADR-004 / Stage 6 negative tests).
@@ -88,6 +89,11 @@ export const authContent = {
     newPasswordLabel: { en: "New password", ar: "كلمة المرور الجديدة" },
     confirmPasswordLabel: { en: "Confirm new password", ar: "تأكيد كلمة المرور الجديدة" },
     submit: { en: "Set new password", ar: "تعيين كلمة المرور الجديدة" },
+    submitting: { en: "Setting password…", ar: "جارٍ تعيين كلمة المرور…" },
+    missingToken: {
+      en: "This reset link is incomplete. Request a new reset link.",
+      ar: "رابط إعادة التعيين هذا غير مكتمل. اطلب رابطاً جديداً.",
+    },
     success: {
       en: "Password updated. Sign in with your new password.",
       ar: "تم تحديث كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.",
@@ -112,6 +118,11 @@ export const authContent = {
       en: "This verification link has expired or was already used.",
       ar: "انتهت صلاحية رابط التحقق هذا أو استُخدم من قبل.",
     },
+    missingToken: {
+      en: "This verification link is incomplete. Sign in or request a new link.",
+      ar: "رابط التحقق هذا غير مكتمل. سجّل الدخول أو اطلب رابطاً جديداً.",
+    },
+    goToLogin: { en: "Go to sign in", ar: "الذهاب إلى تسجيل الدخول" },
     resend: { en: "Resend verification email", ar: "إعادة إرسال بريد التحقق" },
     resent: {
       en: "If an unverified account exists for that email, a new link is on its way.",

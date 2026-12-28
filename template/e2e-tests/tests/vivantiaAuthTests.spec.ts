@@ -1,0 +1,112 @@
+import { expect, test } from "@playwright/test";
+
+/**
+ * VIVANTIA NOVA auth forms (Stage 4, Option B, V20) — WRITTEN, NOT RUN.
+ * Running needs the app up with Postgres (unavailable in the build
+ * sandbox) and a seeded test user; first run happens local/CI.
+ * No real credentials: fictional example addresses only.
+ */
+test.describe("VIVANTIA NOVA login form EN/AR", () => {
+  test("login renders English labels, no Wasp English-default form", async ({ page }) => {
+    await page.goto("/login");
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    await expect(page.getByLabel("Work email")).toBeVisible();
+    await expect(page.getByLabel("Password")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
+  });
+
+  test("login renders Arabic RTL labels with ?lang=ar", async ({ page }) => {
+    await page.goto("/login?lang=ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByLabel("البريد الإلكتروني للعمل")).toBeVisible();
+    await expect(page.getByLabel("كلمة المرور")).toBeVisible();
+  });
+
+  test("empty submit shows bilingual field errors beside fields, toggle keeps them", async ({ page }) => {
+    await page.goto("/login");
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page.getByText("This field is required.").first()).toBeVisible();
+    await page.getByRole("button", { name: "العربية" }).click();
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByText("هذا الحقل مطلوب.").first()).toBeVisible();
+  });
+
+  test("wrong credentials show generic error, no existence leak (EN+AR)", async ({ page }) => {
+    await page.goto("/login");
+    await page.getByLabel("Work email").fill("nobody@example.com");
+    await page.getByLabel("Password").fill("wrong-password");
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    const alert = page.locator('[role="alert"]').first();
+    await expect(alert).toContainText("Email or password is incorrect");
+    await expect(alert).not.toContainText(/not found|does not exist/i);
+    await page.getByRole("button", { name: "العربية" }).click();
+    await expect(page.locator('[role="alert"]').first()).toContainText("غير صحيحة");
+  });
+});
+
+test.describe("VIVANTIA NOVA signup form EN/AR", () => {
+  test("signup renders EN and AR, password hint visible", async ({ page }) => {
+    await page.goto("/signup");
+    await expect(page.getByLabel("Work email")).toBeVisible();
+    await expect(page.getByText(/long, unique password/i)).toBeVisible();
+    await page.goto("/signup?lang=ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByLabel("البريد الإلكتروني للعمل")).toBeVisible();
+    await expect(page.getByLabel("كلمة المرور")).toBeVisible();
+  });
+
+  test("invalid email flagged beside field in Arabic", async ({ page }) => {
+    await page.goto("/signup?lang=ar");
+    await page.getByLabel("البريد الإلكتروني للعمل").fill("not-an-email");
+    await page.getByLabel("كلمة المرور").fill("some-password");
+    await page.locator('button[type="submit"]').click();
+    await expect(page.getByText("أدخل عنوان بريد إلكتروني صحيحاً.")).toBeVisible();
+  });
+});
+
+test.describe("VIVANTIA NOVA reset/verify EN/AR (V21)", () => {
+  test("request-reset renders EN, generic outcome for unknown email", async ({ page }) => {
+    await page.goto("/request-password-reset");
+    await expect(page.getByLabel("Work email")).toBeVisible();
+    await page.getByLabel("Work email").fill("nobody@example.com");
+    await page.getByRole("button", { name: "Send reset link" }).click();
+    await expect(page.getByText(/If an account exists for that email/)).toBeVisible();
+    await expect(page.locator("body")).not.toContainText(/not found|does not exist/i);
+  });
+
+  test("request-reset Arabic RTL, empty submit error follows toggle", async ({ page }) => {
+    await page.goto("/request-password-reset?lang=ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByLabel("البريد الإلكتروني للعمل")).toBeVisible();
+    await page.locator('button[type="submit"]').click();
+    await expect(page.getByText("هذا الحقل مطلوب.")).toBeVisible();
+    await page.getByRole("button", { name: "English" }).click();
+    await expect(page.getByText("This field is required.")).toBeVisible();
+  });
+
+  test("reset page: mismatch flagged beside confirm field EN+AR", async ({ page }) => {
+    await page.goto("/password-reset?token=fictional-test-token");
+    await page.getByLabel("New password", { exact: true }).fill("new-secret-1");
+    await page.getByLabel("Confirm new password").fill("new-secret-2");
+    await page.locator('button[type="submit"]').click();
+    await expect(page.getByText("The two passwords do not match.")).toBeVisible();
+    await page.getByRole("button", { name: "العربية" }).click();
+    await expect(page.getByText("كلمتا المرور غير متطابقتين.")).toBeVisible();
+  });
+
+  test("reset page without token shows incomplete-link message, no raw error", async ({ page }) => {
+    await page.goto("/password-reset");
+    await page.getByLabel("New password", { exact: true }).fill("new-secret-1");
+    await page.getByLabel("Confirm new password").fill("new-secret-1");
+    await page.locator('button[type="submit"]').click();
+    await expect(page.getByText(/reset link is incomplete/)).toBeVisible();
+  });
+
+  test("verify page without token shows incomplete-link message EN+AR", async ({ page }) => {
+    await page.goto("/email-verification");
+    await expect(page.getByText(/verification link is incomplete/)).toBeVisible();
+    await page.goto("/email-verification?lang=ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByText(/رابط التحقق هذا غير مكتمل/)).toBeVisible();
+  });
+});

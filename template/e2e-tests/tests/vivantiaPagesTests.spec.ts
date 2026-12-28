@@ -76,3 +76,24 @@ test.describe("VIVANTIA NOVA contact demo form", () => {
     await expect(page.locator('[role="status"], [role="alert"]').first()).toBeVisible();
   });
 });
+
+test.describe("VIVANTIA NOVA shared language preference (V22)", () => {
+  test("Arabic choice persists across pages and reload, no ?lang= needed", async ({ page }) => {
+    await page.goto("/about?lang=ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await page.goto("/divisions");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  });
+
+  test("explicit ?lang=en overrides the stored Arabic choice", async ({ page }) => {
+    await page.goto("/about?lang=ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await page.goto("/about?lang=en");
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    await page.goto("/contact");
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  });
+});

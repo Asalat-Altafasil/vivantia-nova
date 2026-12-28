@@ -4,6 +4,83 @@ Status vocabulary: NOT STARTED / IN PROGRESS / IN REVIEW / APPROVED /
 EXPORTED / VERIFIED / BLOCKED - INFORMATION REQUIRED.
 Rule: one stage at a time, stop at each gate for mu's explicit approve.
 
+## V22 (2026-12-28, in-stack only, staged behind V20+V21, NOT pushed)
+Shared EN/AR language preference: one app-wide store in
+`src/auth/useLang.ts` (useSyncExternalStore) replaces the per-component
+state that reset the choice on every page — landing, corporate pages,
+auth forms and ONE now read/toggle the same language. Pure resolution
+in `src/auth/langPreference.ts` +7 tests: explicit ?lang= wins (shared
+links), then the device-stored choice (localStorage
+`vivantia-nova-lang`), then English; invalid values ignored. Toggling
+persists, syncs <html lang/dir>, rewrites ?lang= in place preserving
+other params (reset/verify tokens survive), and other tabs follow via
+the storage event. PageShell's duplicate hook removed (re-exports the
+shared one; compile caught the missing local binding, fixed). ONE
+Settings language radios are now controlled and apply immediately;
+copy updated EN/AR to say the choice is remembered on this device
+while profile values stay demo/unsaved. Account-level stored language
+for one-language emails still owed (Stage 6 schema). E2E persistence
+specs added to vivantiaPagesTests — written, NOT RUN (Postgres).
+Verified: bun test logistics+auth 83/83 across 14 files, strict tsc
+exit 0 on touched modules (probe exit 2), `wasp compile` PASSED with
+V20+V21+V22 overlay (Wasp 0.27, Node 26.15.1).
+Landed: through V19 at 15f32d7 on PR #1. Staged: V20+V21 (one combined
+13-path push prepared 2026-12-27, awaiting mu's go-ahead; two earlier
+approval cards expired in restarts and execute nothing), V22 staged
+behind them — push paths in PUSH-PATHS-V22.md; the combined union if
+mu pushes everything at once is listed there. Build/screenshot/CI
+blockers and mu decisions unchanged; handover NO-GO.
+
+## V21 (2026-12-27, in-stack only, staged behind V20, NOT pushed)
+Custom bilingual EN/AR RTL request-reset, reset-password and
+email-verify pages/forms (`VivantiaRequestResetForm`,
+`VivantiaResetPasswordForm`, `VivantiaVerifyEmail` in
+`src/auth/VivantiaAuthForms.tsx` + staged
+`src/auth/email-and-pass/{RequestPasswordResetPage,PasswordResetPage,EmailVerificationPage}.tsx`)
+on Wasp's `requestPasswordReset`/`resetPassword`/`verifyEmail` client
+actions — Wasp owns tokens (single-use verify guarded against double
+invoke). Request-reset outcome is ALWAYS the identical generic success
+copy (anti-enumeration, even on server error); reset/verify errors map
+to safe localized copy, raw server text/reason never shown; missing
+token handled bilingually; errors beside fields, feedback follows the
+language toggle. Pure validation/mapping extended in `authForm.ts`
++6 tests. No resend-verification action exists in Wasp client auth, so
+verify page offers sign-in guidance only (resend copy remains unused).
+Stored user language + one-language emails still owed (Stage 6).
+E2E reset/verify specs added — written, NOT RUN (Postgres).
+Verified: bun test logistics+authForm 76/76 across 13 files, strict
+tsc exit 0 on authForm (probe exit 2), `wasp compile` PASSED with
+V20+V21 overlay (Wasp 0.27, Node 26.15.1, npm 11.21.3).
+Landed: through V19 at 15f32d7 on PR #1. Staged: V20 (push approval
+pending with parent; an earlier card expired in a restart and a fresh
+one was re-raised 2026-12-27 — V20 not landed until verified on the
+branch), V21 staged behind V20 and must push after it. Build/
+screenshot/CI blockers and mu decisions unchanged; handover NO-GO.
+
+## V20 (2026-12-26, in-stack only, staged locally, NOT pushed)
+Auth-form i18n Option B implemented for login + signup: custom bilingual
+EN/AR RTL forms (`src/auth/VivantiaAuthForms.tsx`) on Wasp's generated
+`login`/`signup` client actions — Wasp still owns hashing, sessions,
+verification/reset tokens; email-only (social configs stay commented
+out, ADR-004 PROPOSED; "continue build nonstop" is not approval).
+Accessible labels/focus, errors beside fields/form, error feedback
+follows the language toggle, login failures always generic (no account-
+existence leak), raw server error text never shown. Pure validation/
+error-mapping in `src/auth/authForm.ts` + 6 tests. Compile caught a real
+defect: Wasp `EmailSignupData` requires userSignupFields keys
+(username/isAdmin) — passed as email/false, server getters recompute
+them from the email, client values never trusted. NOT done: request-
+reset/reset/verify pages still render Wasp English-default forms;
+stored user language + one-language emails still owed (Stage 6 schema);
+name field not collected (getEmailUserFields has no name). E2E auth
+specs written (`template/e2e-tests/tests/vivantiaAuthTests.spec.ts`,
+EN+AR, generic-error + toggle-after-error) — NOT RUN (needs app +
+Postgres + seeded user). Verified: bun test logistics+authForm 70/70
+across 13 files, strict tsc exit 0 on authForm (deliberate-failure
+probe exit 2), `wasp compile` PASSED with V20 overlay (Wasp 0.27,
+Node 26.15.1, npm 11.21.3). V19 landed on PR #1 at 15f32d7. Build/
+screenshot/CI blockers and mu decisions unchanged; handover NO-GO.
+
 ## V19 truth update (2026-12-26) — supersedes stale claims below
 LANDED on PR #1 branch `stage-04-vivantia-nova-landing`: V18 + compile
 fixes at commit `a23affc` (branch head verified 2026-12-26; main

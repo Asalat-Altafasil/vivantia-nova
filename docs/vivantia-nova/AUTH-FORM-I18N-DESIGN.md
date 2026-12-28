@@ -1,7 +1,9 @@
 # Auth form i18n design — VIVANTIA NOVA / فيفانتيا نوفا (Stage 4)
 
-Status: **PROPOSED** design. No code in this round replaces Wasp auth.
-Full Wasp build UNVERIFIED (npm ECONNRESET, 2026-12-23). ADR-004
+Status: **Option B IMPLEMENTED for login + signup in V20** (2026-12-26,
+staged, compile-verified with Wasp 0.27/Node 26.15.1; ADR-004 itself
+still PROPOSED for mu). Request-reset/reset/verify pages still use
+Wasp English-default forms; stored user language still owed. ADR-004
 (PROPOSED): email auth baseline, MFA for admins, no social-login claim.
 
 ## Problem

@@ -1,7 +1,8 @@
 // VIVANTIA NOVA — shared shell for Stage 5 corporate pages.
-// Language: ?lang=ar opens Arabic RTL; toggle switches in place and every
-// string (incl. form feedback) re-renders in the new language.
-import { useEffect, useState, type ReactNode } from "react";
+// Language: the one shared app-wide preference (auth/useLang, V22) —
+// ?lang= wins, then the device-stored choice; toggling here switches
+// every surface and persists. Re-exported so page imports stay stable.
+import type { ReactNode } from "react";
 import vivantiaLogo from "../../client/static/vivantia_nova_logo_transparent.svg";
 import {
   footerLinks,
@@ -12,19 +13,9 @@ import {
   type Lang,
 } from "./pagesContent";
 
-export function useLang(): [Lang, () => void] {
-  const [lang, setLang] = useState<Lang>(() =>
-    typeof window !== "undefined" &&
-    new URLSearchParams(window.location.search).get("lang") === "ar"
-      ? "ar"
-      : "en",
-  );
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  }, [lang]);
-  return [lang, () => setLang((l) => (l === "ar" ? "en" : "ar"))];
-}
+import { useLang } from "../../auth/useLang";
+
+export { useLang };
 
 export function PageShell({
   page,

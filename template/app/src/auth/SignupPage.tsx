@@ -1,13 +1,12 @@
-import { SignupForm } from "wasp/client/auth";
 import { Link as WaspRouterLink, routes } from "wasp/client/router";
 import { AuthPageLayout } from "./AuthPageLayout";
 import { RedirectIfLoggedIn } from "./RedirectIfLoggedIn";
 import { authContent } from "./authContent";
 import { useLang } from "./useLang";
+import { VivantiaSignupForm } from "./VivantiaAuthForms";
 
-// VIVANTIA NOVA (Stage 4): bilingual shell copy around Wasp's SignupForm.
-// NOTE: SignupForm's internal labels are Wasp defaults (English) — localizing
-// them needs a custom form or Wasp i18n support; not claimed done.
+// VIVANTIA NOVA (Stage 4): custom bilingual form (Option B, V20) on Wasp's signup action;
+// email-only fields per getEmailUserFields (no name field in schema).
 // Social providers: none enabled in auth.wasp.ts — ADR-004 decision for mu.
 export function SignupPage() {
   const [lang, toggleLang] = useLang();
@@ -37,7 +36,7 @@ export function SignupPage() {
         <p className="mb-4 rounded-xl border border-[#ebbb66] bg-[#fff8e6] px-3 py-2 text-sm text-[#10231b]" role="note">
           {t(c.internalNotice)}
         </p>
-        <SignupForm />
+        <VivantiaSignupForm lang={lang} />
         <br />
         <span className="text-sm font-medium text-gray-900">
           {t(c.signup.haveAccount)}{" "}
