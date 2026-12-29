@@ -110,3 +110,35 @@ test.describe("VIVANTIA NOVA reset/verify EN/AR (V21)", () => {
     await expect(page.getByText(/رابط التحقق هذا غير مكتمل/)).toBeVisible();
   });
 });
+
+/**
+ * V23 account language — WRITTEN, NOT RUN (needs app + Postgres with
+ * the User.preferredLanguage migration applied; unavailable in the
+ * build sandbox). Signup stores the UI language server-validated;
+ * Settings copy must stay honest that changing language there is
+ * device-only until the account saving action exists.
+ */
+test.describe("VIVANTIA NOVA account language (V23)", () => {
+  test("signup in Arabic succeeds with Arabic success copy", async ({ page }) => {
+    await page.goto("/signup?lang=ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await page.getByLabel("البريد الإلكتروني للعمل").fill("v23-ar@example.invalid");
+    await page.getByLabel("كلمة المرور").fill("v23-secret-1");
+    await page.locator('button[type="submit"]').click();
+    await expect(page.getByText(/تم إنشاء الحساب/)).toBeVisible();
+  });
+
+  test("signup in English succeeds with English success copy", async ({ page }) => {
+    await page.goto("/signup");
+    await page.getByLabel("Work email").fill("v23-en@example.invalid");
+    await page.getByLabel("Password").fill("v23-secret-1");
+    await page.locator('button[type="submit"]').click();
+    await expect(page.getByText(/Account created/)).toBeVisible();
+  });
+
+  test.fixme("stored preferredLanguage matches signup UI language (needs DB assert)", async () => {
+    // Owed: query the created user in Postgres and assert
+    // preferredLanguage is 'ar' / 'en' respectively, and that a
+    // tampered value (e.g. 'fr') stored null, never the raw value.
+  });
+});

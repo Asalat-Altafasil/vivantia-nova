@@ -1,7 +1,8 @@
 // Settings/profile copy (Stage 4/6 UI, prototype). Internal page,
-// authRequired route. Demo values only, nothing saved. Language
-// preference here is what would let emails send in one language
-// (stored user language — see AUTH-FORM-I18N-DESIGN.md).
+// authRequired route. Demo values only, nothing saved to an account.
+// V23: User.preferredLanguage exists in schema (migration unapplied)
+// and signup stores the UI language; changing language here still
+// updates this device only — account saving action still owed.
 export const settingsContent = {
   brand: { en: "VIVANTIA NOVA ONE", ar: "فيفانتيا نوفا ONE" },
   prototypeBadge: { en: "PLANNED — PROTOTYPE", ar: "مخطط — نموذج أولي" },
@@ -27,8 +28,8 @@ export const settingsContent = {
   },
   languageTitle: { en: "Language", ar: "اللغة" },
   languageNote: {
-    en: "This choice is remembered on this device and applies across the site and ONE. Saving it to your account — so account emails arrive in one language — is still to come.",
-    ar: "يُحفظ هذا الاختيار على هذا الجهاز ويُطبَّق في الموقع وONE. حفظه في حسابك — لتصل رسائل الحساب بلغة واحدة — ما زال قادماً.",
+    en: "This choice is remembered on this device and applies across the site and ONE. New accounts also store it as their account language for one-language emails; changing it here does not update your account yet — that saving step is still to come.",
+    ar: "يُحفظ هذا الاختيار على هذا الجهاز ويُطبَّق في الموقع وONE. الحسابات الجديدة تحفظه أيضاً كلغة للحساب لتصل الرسائل بلغة واحدة؛ تغييره هنا لا يحدّث حسابك بعد — خطوة الحفظ ما زالت قادمة.",
   },
   englishLabel: { en: "English", ar: "الإنجليزية" },
   arabicLabel: { en: "Arabic", ar: "العربية" },

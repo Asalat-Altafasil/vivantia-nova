@@ -14,6 +14,12 @@ model User {
   email                     String?         @unique
   username                  String?         @unique
   isAdmin                   Boolean         @default(false)
+  // VIVANTIA NOVA (V23, Stage 6): account language for one-language
+  // emails. 'en' | 'ar', validated in code (src/auth/accountLanguage.ts);
+  // null = unknown, emails stay bilingual. UNAPPLIED MIGRATION: no
+  // migration has been generated or run — do not deploy this schema
+  // (signup writes this field) until the migration runs.
+  preferredLanguage         String?
 
   paymentProcessorUserId    String?         @unique
   subscriptionStatus        String?         // 'active', 'trialing', 'past_due', 'paused', 'canceled'

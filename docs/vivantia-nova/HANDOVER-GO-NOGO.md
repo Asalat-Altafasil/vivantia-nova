@@ -17,8 +17,9 @@ set; the blockers below are real and none is waived by this document.
 | Stage 9 CI workflow + quality plan | IN REVIEW (setup staged) | CI file not pushable by the GitHub App (workflows permission); first green run owed |
 | Stage 10 runbooks | IN REVIEW (procedures only) | No deployment; restore drill + rollback test NOT performed |
 | `wasp compile` | VERIFIED 2026-12-26 | Wasp 0.27 + Node 26.15.1, landed a23affc; re-passed with V19 overlay |
-| Auth forms EN/AR (login/signup/reset/verify, Option B) | IN REVIEW | Custom forms on Wasp actions, tests 76/76, compile passed V20+V21 overlay; e2e written not run; V20+V21 staged, not landed |
-| Shared EN/AR language preference (V22) | IN REVIEW | One app-wide store, device-persisted, ?lang= wins; tests 83/83, compile passed V20+V21+V22 overlay; e2e written not run; staged behind V20+V21, not landed; account stored language for one-language emails still owed |
+| Auth forms EN/AR (login/signup/reset/verify, Option B) | IN REVIEW | Custom forms on Wasp actions; e2e written not run; landed through V22 at 9e7f658 on PR #1 |
+| Shared EN/AR language preference (V22) | IN REVIEW | One app-wide store, device-persisted, ?lang= wins; landed 9e7f658 |
+| Account stored language + one-language emails (V23) | IN REVIEW | User.preferredLanguage in schema, migration NOT applied (do not deploy schema before it runs); signup stores UI language server-validated; one-language verify/reset/invite builders tested EN/AR/bilingual, tests 95/95, compile passed V23 overlay; Wasp-wired sends stay bilingual (Wasp passes only the link — one-language send path owed, ADR-004); Settings account-saving action owed; e2e written not run; staged locally, not pushed |
 | Full `wasp build` | BLOCKED - INFORMATION REQUIRED | Dummy email sender only; mu decides real sender/provider |
 
 ## ADR index

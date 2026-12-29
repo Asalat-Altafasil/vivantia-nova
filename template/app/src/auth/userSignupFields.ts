@@ -1,6 +1,7 @@
 import { defineUserSignupFields } from "wasp/auth/providers/types";
 import { env } from "wasp/server";
 import { z } from "zod";
+import { accountLanguageFromSignupData } from "./accountLanguage";
 
 function isAdminEmail(email: string): boolean {
   return env.ADMIN_EMAILS.includes(email);
@@ -23,6 +24,13 @@ export const getEmailUserFields = defineUserSignupFields({
     const emailData = emailDataSchema.parse(data);
     return isAdminEmail(emailData.email);
   },
+  // VIVANTIA NOVA (V23): account language from the signup UI language.
+  // A preference only, validated server-side ('en' | 'ar', else null =
+  // unknown, emails stay bilingual); never trusted for anything
+  // sensitive, and a missing/invalid value never fails signup.
+  // Requires the User.preferredLanguage migration (unapplied) before
+  // deploy. Social getters below stay without it (dormant, ADR-004).
+  preferredLanguage: (data) => accountLanguageFromSignupData(data),
 });
 
 const githubDataSchema = z.object({

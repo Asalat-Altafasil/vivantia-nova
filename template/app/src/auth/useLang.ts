@@ -7,8 +7,8 @@
 // device (localStorage), then English — see langPreference.ts. Toggling
 // persists the choice, syncs <html lang/dir>, and rewrites ?lang= in
 // place (other params, e.g. reset tokens, are preserved). Other tabs
-// follow via the storage event. Device preference only: the account
-// stored language for one-language emails is still owed (Stage 6).
+// follow via the storage event. Device preference; the account stored
+// language for one-language emails is accountLanguage.ts (V23).
 import { useEffect, useSyncExternalStore } from "react";
 import type { Lang } from "./authContent";
 import {

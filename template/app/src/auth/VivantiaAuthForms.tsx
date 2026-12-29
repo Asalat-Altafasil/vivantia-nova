@@ -31,7 +31,7 @@ function Field({ id, label, error, lang, children }: {
   );
 }
 
-function useAuthForm(kind: "login" | "signup") {
+function useAuthForm(kind: "login" | "signup", lang: Lang) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldError[]>([]);
@@ -55,7 +55,10 @@ function useAuthForm(kind: "login" | "signup") {
         // Wasp's EmailSignupData type requires the userSignupFields keys;
         // the server getters recompute username/isAdmin from the email
         // (getEmailUserFields) — client values are never trusted.
-        await signup({ email: email.trim(), password, username: email.trim(), isAdmin: false });
+        // preferredLanguage carries the current UI language as the
+        // account preference (V23); the server validates it ('en'|'ar',
+        // else null) and it grants nothing.
+        await signup({ email: email.trim(), password, username: email.trim(), isAdmin: false, preferredLanguage: lang });
         setSuccess(true);
       }
     } catch (err) {
@@ -93,7 +96,7 @@ function FormShell({ lang, formError, success, successMessage, errorRef, childre
 
 export function VivantiaLoginForm({ lang }: { lang: Lang }) {
   const c = authContent;
-  const f = useAuthForm("login");
+  const f = useAuthForm("login", lang);
   return (
     <FormShell lang={lang} formError={f.formError} success={false} errorRef={f.errorRef}>
       <form onSubmit={f.onSubmit} noValidate className="space-y-4">
@@ -120,7 +123,7 @@ export function VivantiaLoginForm({ lang }: { lang: Lang }) {
 
 export function VivantiaSignupForm({ lang }: { lang: Lang }) {
   const c = authContent;
-  const f = useAuthForm("signup");
+  const f = useAuthForm("signup", lang);
   return (
     <FormShell lang={lang} formError={f.formError} success={f.success} errorRef={f.errorRef}>
       <form onSubmit={f.onSubmit} noValidate className="space-y-4">

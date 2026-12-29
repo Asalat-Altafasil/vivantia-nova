@@ -21,10 +21,14 @@ Rules for every template:
   `--gold-text #8a5a12` on light backgrounds.
 - Plain-text part always included; link shown in full in text part.
 - One language per send is the target, matching the user's chosen
-  language; `dir="rtl"` and `lang="ar"` on the Arabic HTML part. Until
-  a stored user language can be passed to Wasp's email-content
-  functions (they receive only the link), each email carries English
-  then Arabic — see `AUTH-FORM-I18N-DESIGN.md`.
+  language; `dir="rtl"` and `lang="ar"` on the Arabic HTML part. V23:
+  `User.preferredLanguage` stored at signup (migration unapplied) and
+  one-language builders exist in `emails.ts` (valid stored 'en'/'ar'
+  = one language, unknown = bilingual fallback, never guessed). But
+  Wasp's email-content functions still receive only the link, so
+  Wasp-wired verify/reset sends remain English-then-Arabic until a
+  send path can read the user record (owed, ADR-004) — see
+  `AUTH-FORM-I18N-DESIGN.md`.
 - Links expire; copy says so without inventing an expiry duration
   (duration = REQUIRED config decision).
 

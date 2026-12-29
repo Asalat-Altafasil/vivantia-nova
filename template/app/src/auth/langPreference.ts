@@ -3,9 +3,9 @@
 // so they are unit-testable. Precedence: an explicit ?lang= in the URL
 // wins (shared links open in the sender's language), then the choice
 // stored on this device, then English. Anything else is ignored, never
-// trusted. This is a device preference only — the account-level stored
-// language that would let emails send in one language is still owed
-// (Stage 6 schema; see AUTH-FORM-I18N-DESIGN.md).
+// trusted. This is the device preference; the account-level stored
+// language lives in accountLanguage.ts (V23, User.preferredLanguage,
+// migration unapplied) and drives one-language emails.
 import type { Lang } from "./authContent";
 
 export const LANG_STORAGE_KEY = "vivantia-nova-lang";

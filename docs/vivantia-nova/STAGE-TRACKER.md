@@ -4,6 +4,39 @@ Status vocabulary: NOT STARTED / IN PROGRESS / IN REVIEW / APPROVED /
 EXPORTED / VERIFIED / BLOCKED - INFORMATION REQUIRED.
 Rule: one stage at a time, stop at each gate for mu's explicit approve.
 
+## V23 (2026-12-29, in-stack only, staged locally, NOT pushed)
+Account-level stored language (the V20–V22 owed remainder, as far as
+it goes without mu decisions): nullable `User.preferredLanguage`
+('en'|'ar' validated in code, null = unknown) in schema.prisma —
+migration NOT applied, do not deploy this schema (signup writes the
+field) until it runs. Pure `src/auth/accountLanguage.ts` +6 tests:
+only exact 'en'/'ar' valid, anything else unknown, never guessed;
+valid stored language = one-language email, unknown = bilingual
+fallback. `emails.ts` gains one-language verify/reset builders +
+language-aware invite helper, exercised EN/AR/bilingual in +6 tests;
+the bilingual output is byte-identical to V22. Wasp-wired verify/
+reset exports stay bilingual: Wasp passes only the link (verified in
+generated server code), so wiring one-language sends needs a send
+path that can read the user record — owed, ADR-004 decision, not
+faked. Signup now carries the current UI language into
+preferredLanguage through a real `getEmailUserFields` getter
+(staged `src/auth/userSignupFields.ts`, server-validated, grants
+nothing; username/isAdmin still recomputed server-side). Settings
+copy EN/AR updated honestly: device choice works now, new accounts
+store their language, changing it in Settings does not update the
+account yet (saving action + migration owed). Compile caught one
+real defect: mock-user seed type required the new field — staged
+`dbSeeds.ts` sets it null (seed still unwired since V19). E2E
+account-language specs added (auth + ONE) — written, NOT RUN
+(Postgres + migration). Verified: bun test logistics+auth 95/95
+across 16 files, strict tsc exit 0 on touched pure modules (probe
+exit 2), `wasp compile` PASSED with V23 overlay (Wasp 0.27,
+Node 26.15.1). Landed: through V22 at 9e7f658 on PR #1 (V20+V21+V22
+landed together 2026-12-29). Staged: V23 locally — push paths in
+PUSH-PATHS-V23.md; re-verify head is 9e7f658 immediately before any
+push, raise approval only when mu explicitly chooses push. Build/
+screenshot/CI blockers and mu decisions unchanged; handover NO-GO.
+
 ## V22 (2026-12-28, in-stack only, staged behind V20+V21, NOT pushed)
 Shared EN/AR language preference: one app-wide store in
 `src/auth/useLang.ts` (useSyncExternalStore) replaces the per-component

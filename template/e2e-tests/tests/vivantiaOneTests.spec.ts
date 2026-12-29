@@ -53,3 +53,12 @@ test.describe("VIVANTIA NOVA public demo routes", () => {
 //   medical link hidden; medical coordinator sees it; audit link only
 //   for audit:read roles; driver sees only driver-allowed actions.
 test.fixme("authenticated ONE shell role visibility", async () => {});
+
+// V23: Settings language note must say device-only here, account
+// language stored at signup — never claim account saving works.
+// WRITTEN, NOT RUN (needs app + Postgres + seeded user).
+test.fixme("settings language note honest EN+AR (V23)", async () => {
+  // login seeded user -> /one/settings: expect /does not update your
+  // account yet/; switch Arabic: expect /لا يحدّث حسابك بعد/;
+  // language radios still apply immediately and persist on device.
+});
