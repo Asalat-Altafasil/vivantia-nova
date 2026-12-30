@@ -7,8 +7,9 @@
 // device (localStorage), then English — see langPreference.ts. Toggling
 // persists the choice, syncs <html lang/dir>, and rewrites ?lang= in
 // place (other params, e.g. reset tokens, are preserved). Other tabs
-// follow via the storage event. Device preference; the account stored
-// language for one-language emails is accountLanguage.ts (V23).
+// follow via the storage event. On login/session restore the account
+// stored language is applied once via applyAccountLanguage (V25,
+// AccountLanguageSync.tsx); ?lang= still wins — see resolveLang.
 import { useEffect, useSyncExternalStore } from "react";
 import type { Lang } from "./authContent";
 import {
@@ -79,6 +80,21 @@ export function setLang(lang: Lang): void {
     "",
     `${window.location.pathname}${search}${window.location.hash}`,
   );
+  listeners.forEach((listener) => listener());
+}
+
+/**
+ * Apply the language resolved at login (account stored language, or
+ * the ?lang=/device fallback resolveLang picked). Unlike setLang this
+ * does not rewrite the URL: signing in must not add ?lang= to the
+ * address bar or disturb tokens. The choice persists on this device,
+ * so it also becomes the device fallback for the next signed-out visit.
+ */
+export function applyAccountLanguage(lang: Lang): void {
+  if (typeof window === "undefined") return;
+  current = lang;
+  persist(lang);
+  applyToDocument(lang);
   listeners.forEach((listener) => listener());
 }
 

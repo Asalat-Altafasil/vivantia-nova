@@ -9,6 +9,7 @@ import {
   marketingNavigationItems,
 } from "./components/NavBar/constants";
 import { CookieConsentBanner } from "./components/cookie-consent/Banner";
+import { AccountLanguageSync } from "../auth/AccountLanguageSync";
 
 /**
  * use this component to wrap all child components
@@ -50,6 +51,7 @@ export function App() {
 
   return (
     <>
+      <AccountLanguageSync />
       <div className="bg-background text-foreground min-h-screen">
         {isAdminDashboard ? (
           <Outlet />

@@ -1,11 +1,12 @@
 // VIVANTIA NOVA — shared language preference (Stage 4, V22).
 // Pure resolution rules for the EN/AR toggle, kept separate from React
 // so they are unit-testable. Precedence: an explicit ?lang= in the URL
-// wins (shared links open in the sender's language), then the choice
-// stored on this device, then English. Anything else is ignored, never
-// trusted. This is the device preference; the account-level stored
-// language lives in accountLanguage.ts (V23, User.preferredLanguage,
-// migration unapplied) and drives one-language emails.
+// wins (shared links open in the sender's language), then the signed-in
+// account's stored language (V25, applied once on login/session
+// restore), then the choice stored on this device, then English.
+// Anything else is ignored, never trusted. Account validation lives in
+// accountLanguage.ts (V23, User.preferredLanguage, migration
+// unapplied); it also drives one-language emails.
 import type { Lang } from "./authContent";
 
 export const LANG_STORAGE_KEY = "vivantia-nova-lang";
@@ -21,10 +22,12 @@ export function langFromSearch(search: string): Lang | null {
 
 export function resolveLang(input: {
   search?: string | null;
+  account?: unknown;
   stored?: string | null;
 }): Lang {
   const fromUrl = input.search ? langFromSearch(input.search) : null;
   if (fromUrl) return fromUrl;
+  if (isLang(input.account)) return input.account;
   return isLang(input.stored) ? input.stored : "en";
 }
 

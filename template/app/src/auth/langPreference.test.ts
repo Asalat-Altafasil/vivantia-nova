@@ -52,3 +52,20 @@ test("rewriting lang preserves other query params (tokens survive)", () => {
   assert.equal(searchWithLang("?token=abc123", "ar"), "?token=abc123&lang=ar");
   assert.equal(searchWithLang("", "en"), "?lang=en");
 });
+
+test("account language beats the device choice on login (V25)", () => {
+  assert.equal(resolveLang({ account: "ar", stored: "en" }), "ar");
+  assert.equal(resolveLang({ account: "en", stored: "ar" }), "en");
+});
+
+test("explicit ?lang= still wins over the account language (V25)", () => {
+  assert.equal(resolveLang({ search: "?lang=en", account: "ar", stored: "ar" }), "en");
+  assert.equal(resolveLang({ search: "?lang=ar", account: "en", stored: "en" }), "ar");
+});
+
+test("unknown account language falls back to device, then English (V25)", () => {
+  for (const account of [null, undefined, "fr", "AR", 7]) {
+    assert.equal(resolveLang({ account, stored: "ar" }), "ar");
+    assert.equal(resolveLang({ account, stored: null }), "en");
+  }
+});

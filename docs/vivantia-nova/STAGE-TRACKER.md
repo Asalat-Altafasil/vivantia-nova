@@ -4,7 +4,38 @@ Status vocabulary: NOT STARTED / IN PROGRESS / IN REVIEW / APPROVED /
 EXPORTED / VERIFIED / BLOCKED - INFORMATION REQUIRED.
 Rule: one stage at a time, stop at each gate for mu's explicit approve.
 
-## V24 (2026-12-30, in-stack only, staged locally, NOT pushed)
+## V25 (2026-12-30, in-stack only, staged locally, NOT pushed)
+Account language applied on login — the reading side V23/V24 owed.
+New `src/auth/AccountLanguageSync.tsx`, mounted once at the app root
+(staged `src/client/App.tsx`, additions-only +2 lines vs the repo
+copy): when a signed-in user first appears (fresh login or session
+restore) their stored `User.preferredLanguage` becomes the UI
+language, so Arabic chosen on one device follows the account.
+Precedence in pure `resolveLang` (langPreference.ts): explicit
+?lang= wins (shared links), then account, then device-stored, then
+English; unknown/invalid account values fall back, never guessed.
+Applied once per user id — in-session toggles are never fought;
+signing out resets the guard. `applyAccountLanguage` in useLang.ts
+persists + syncs <html lang/dir> without rewriting the URL (login
+must not add ?lang= or disturb tokens). Settings copy EN/AR now
+says the account language is applied automatically on sign-in.
+Migration still NOT applied — until it runs there is no stored
+value to read and the device choice simply stands; account emails
+stay bilingual pending the ADR-004 one-language send path.
+Verified: bun test logistics+auth 101/101 across 16 files (+3
+precedence tests), strict tsc clean on touched pure modules (probe
+exit 2), `wasp compile` PASSED with V25 overlay (Wasp 0.27,
+Node 26.15.1; App.tsx/AccountLanguageSync type-checked, AuthUser
+carries preferredLanguage). E2E login-language specs written
+(test.fixme, seeded user), NOT RUN (Postgres + migration).
+Landed: through V24 at c02b070 on PR #1 (mu chose the push
+2026-12-30). Staged: V25 locally — push paths in
+PUSH-PATHS-V25.md; re-verify head is c02b070 immediately before
+any push, raise approval only when mu explicitly chooses push.
+Build/screenshot/CI blockers and mu decisions unchanged; handover
+NO-GO.
+
+## V24 (2026-12-30, in-stack only; landed c02b070 on PR #1, 2026-12-30)
 Settings language now saves to the signed-in account — the saving
 action V23 owed. New `src/auth/accountLanguageServer.ts`:
 `updateMyPreferredLanguage`, authenticated only, updates always
@@ -27,9 +58,8 @@ strict tsc clean on touched pure modules (probe exit 2),
 generated updateMyPreferredLanguage action/route present). E2E
 settings-save spec written, NOT RUN (Postgres + migration).
 Landed: through V23 at e44ff5a on PR #1 (mu chose the fresh push
-2026-12-30). Staged: V24 locally — push paths in
-PUSH-PATHS-V24.md; re-verify head is e44ff5a immediately before
-any push, raise approval only when mu explicitly chooses push.
+2026-12-30); V24 itself landed c02b070 the same day on mu's push
+choice. Push paths were in PUSH-PATHS-V24.md.
 Build/screenshot/CI blockers and mu decisions unchanged; handover
 NO-GO.
 

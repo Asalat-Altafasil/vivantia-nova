@@ -142,3 +142,28 @@ test.describe("VIVANTIA NOVA account language (V23)", () => {
     // tampered value (e.g. 'fr') stored null, never the raw value.
   });
 });
+
+/**
+ * V25 account language on login — WRITTEN, NOT RUN (needs app +
+ * Postgres with the User.preferredLanguage migration applied and a
+ * seeded user whose preferredLanguage is 'ar'; unavailable in the
+ * build sandbox). Precedence: ?lang= > account > device > English,
+ * applied once per login; in-session toggles are never fought.
+ */
+test.describe("VIVANTIA NOVA account language on login (V25)", () => {
+  test.fixme("Arabic account opens in Arabic on a device set to English", async ({ page }) => {
+    // Seed: user with preferredLanguage='ar'. Device: localStorage
+    // vivantia-nova-lang='en'. Log in, expect html dir=rtl, lang=ar.
+    await page.goto("/login");
+  });
+
+  test.fixme("explicit ?lang=en wins over an Arabic account", async ({ page }) => {
+    // Same seeded user; land on /?lang=en after login, expect ltr/en.
+    await page.goto("/?lang=en");
+  });
+
+  test.fixme("account with no stored language keeps the device choice", async ({ page }) => {
+    // Seed: preferredLanguage=null; device 'ar'; expect rtl after login.
+    await page.goto("/login");
+  });
+});

@@ -30,8 +30,8 @@ export const settingsContent = {
   },
   languageTitle: { en: "Language", ar: "اللغة" },
   languageNote: {
-    en: "This choice is remembered on this device, applies across the site and ONE, and saves to your account as your account language. Account emails remain bilingual for now; one-language sending is still to come.",
-    ar: "يُحفظ هذا الاختيار على هذا الجهاز، ويُطبَّق في الموقع وONE، ويُحفظ في حسابك كلغة للحساب. رسائل الحساب تبقى ثنائية اللغة حالياً؛ الإرسال بلغة واحدة ما زال قادماً.",
+    en: "This choice is remembered on this device, applies across the site and ONE, and saves to your account as your account language — applied automatically when you sign in. Account emails remain bilingual for now; one-language sending is still to come.",
+    ar: "يُحفظ هذا الاختيار على هذا الجهاز، ويُطبَّق في الموقع وONE، ويُحفظ في حسابك كلغة للحساب — وتُطبَّق تلقائياً عند تسجيل الدخول. رسائل الحساب تبقى ثنائية اللغة حالياً؛ الإرسال بلغة واحدة ما زال قادماً.",
   },
   languageSaving: {
     en: "Saving language to your account…",
