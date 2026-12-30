@@ -39,6 +39,7 @@ import { paymentSpec } from "./src/payment/payment.wasp";
 import { emailSender } from "./src/server/emailSender.wasp";
 import { userSpec } from "./src/user/user.wasp";
 import { operationsSpec } from "./src/logistics/operations.wasp";
+import { accountLanguageSpec } from "./src/auth/accountLanguage.wasp";
 
 export default app({
   name: "VivantiaNova",
@@ -99,5 +100,6 @@ export default app({
     analyticsSpec,
     adminSpec,
     operationsSpec,
+    accountLanguageSpec,
   ],
 });

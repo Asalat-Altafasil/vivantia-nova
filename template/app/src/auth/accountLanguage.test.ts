@@ -4,6 +4,7 @@ import {
   accountLanguageFromSignupData,
   normalizeAccountLanguage,
   resolveEmailLanguage,
+  validatePreferredLanguageUpdate,
 } from "./accountLanguage";
 
 test("only exact 'en'/'ar' are valid account languages", () => {
@@ -40,4 +41,27 @@ test("unknown/invalid stored language falls back to bilingual", () => {
   assert.deepEqual(resolveEmailLanguage(undefined), { mode: "bilingual" });
   assert.deepEqual(resolveEmailLanguage("AR"), { mode: "bilingual" });
   assert.deepEqual(resolveEmailLanguage("yes"), { mode: "bilingual" });
+});
+
+test("settings update accepts exactly en, ar, or null (clear)", () => {
+  assert.deepEqual(validatePreferredLanguageUpdate({ language: "en" }), { ok: true, language: "en" });
+  assert.deepEqual(validatePreferredLanguageUpdate({ language: "ar" }), { ok: true, language: "ar" });
+  assert.deepEqual(validatePreferredLanguageUpdate({ language: null }), { ok: true, language: null });
+});
+
+test("settings update rejects invalid or missing language", () => {
+  for (const value of [{}, { language: undefined }, { language: "EN" }, { language: "fr" }, { language: 1 }, null, undefined, "ar", ["ar"]]) {
+    assert.deepEqual(validatePreferredLanguageUpdate(value), { ok: false });
+  }
+});
+
+test("settings update rejects any client-supplied target user", () => {
+  assert.deepEqual(
+    validatePreferredLanguageUpdate({ language: "ar", userId: "someone-else" }),
+    { ok: false },
+  );
+  assert.deepEqual(
+    validatePreferredLanguageUpdate({ language: "ar", id: "someone-else" }),
+    { ok: false },
+  );
 });

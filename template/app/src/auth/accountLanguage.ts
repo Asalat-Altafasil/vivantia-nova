@@ -35,6 +35,32 @@ export function accountLanguageFromSignupData(
   return normalizeAccountLanguage(data.preferredLanguage);
 }
 
+export type PreferredLanguageUpdate =
+  | { ok: true; language: Lang | null }
+  | { ok: false };
+
+/**
+ * Validate an account-language update request (V24, Settings saving
+ * action). Accepts exactly { language: 'en' | 'ar' | null } — null
+ * clears the stored language back to unknown (bilingual emails).
+ * Anything else is rejected, including a missing language, wrong
+ * case, other languages, and any extra field such as a user id:
+ * the server always updates the signed-in account only, so a
+ * client-supplied target is never accepted or ignored silently.
+ */
+export function validatePreferredLanguageUpdate(
+  value: unknown,
+): PreferredLanguageUpdate {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return { ok: false };
+  }
+  const keys = Object.keys(value);
+  if (keys.length !== 1 || keys[0] !== "language") return { ok: false };
+  const language = (value as { language: unknown }).language;
+  if (language === null) return { ok: true, language: null };
+  return isLang(language) ? { ok: true, language } : { ok: false };
+}
+
 export type EmailLanguageResolution =
   | { mode: "single"; lang: Lang }
   | { mode: "bilingual" };

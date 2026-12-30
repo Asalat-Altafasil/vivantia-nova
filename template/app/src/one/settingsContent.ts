@@ -1,8 +1,10 @@
 // Settings/profile copy (Stage 4/6 UI, prototype). Internal page,
-// authRequired route. Demo values only, nothing saved to an account.
-// V23: User.preferredLanguage exists in schema (migration unapplied)
-// and signup stores the UI language; changing language here still
-// updates this device only — account saving action still owed.
+// authRequired route. Profile values are demo-only; the language
+// choice applies on this device immediately and, since V24, also
+// saves to the signed-in account (User.preferredLanguage, migration
+// still unapplied — a failed save is reported honestly, never
+// claimed). Account emails stay bilingual until the ADR-004
+// one-language send path is decided.
 export const settingsContent = {
   brand: { en: "VIVANTIA NOVA ONE", ar: "فيفانتيا نوفا ONE" },
   prototypeBadge: { en: "PLANNED — PROTOTYPE", ar: "مخطط — نموذج أولي" },
@@ -12,8 +14,8 @@ export const settingsContent = {
     ar: "ملفك ولغتك وتفضيلات الإشعارات.",
   },
   demoNotice: {
-    en: "Demo only: profile values are fictional and nothing is saved to an account. Your language choice applies immediately and is remembered on this device.",
-    ar: "تجريبي فقط: قيم الملف خيالية ولا يُحفظ شيء في أي حساب. اختيار اللغة يُطبَّق فوراً ويُحفظ على هذا الجهاز.",
+    en: "Demo profile: values are fictional and are not saved. Your language choice is the exception — it applies immediately, is remembered on this device, and saves to your account.",
+    ar: "ملف تجريبي: القيم خيالية ولا تُحفظ. اختيار اللغة هو الاستثناء — يُطبَّق فوراً، ويُحفظ على هذا الجهاز، ويُحفظ في حسابك.",
   },
   profileTitle: { en: "Profile (demo)", ar: "الملف (تجريبي)" },
   nameLabel: { en: "Display name", ar: "الاسم المعروض" },
@@ -28,8 +30,20 @@ export const settingsContent = {
   },
   languageTitle: { en: "Language", ar: "اللغة" },
   languageNote: {
-    en: "This choice is remembered on this device and applies across the site and ONE. New accounts also store it as their account language for one-language emails; changing it here does not update your account yet — that saving step is still to come.",
-    ar: "يُحفظ هذا الاختيار على هذا الجهاز ويُطبَّق في الموقع وONE. الحسابات الجديدة تحفظه أيضاً كلغة للحساب لتصل الرسائل بلغة واحدة؛ تغييره هنا لا يحدّث حسابك بعد — خطوة الحفظ ما زالت قادمة.",
+    en: "This choice is remembered on this device, applies across the site and ONE, and saves to your account as your account language. Account emails remain bilingual for now; one-language sending is still to come.",
+    ar: "يُحفظ هذا الاختيار على هذا الجهاز، ويُطبَّق في الموقع وONE، ويُحفظ في حسابك كلغة للحساب. رسائل الحساب تبقى ثنائية اللغة حالياً؛ الإرسال بلغة واحدة ما زال قادماً.",
+  },
+  languageSaving: {
+    en: "Saving language to your account…",
+    ar: "جارٍ حفظ اللغة في حسابك…",
+  },
+  languageSaved: {
+    en: "Language saved to your account.",
+    ar: "حُفظت اللغة في حسابك.",
+  },
+  languageSaveFailed: {
+    en: "Could not save the language to your account. Your choice still applies on this device — please try again.",
+    ar: "تعذّر حفظ اللغة في حسابك. اختيارك ما زال مطبَّقاً على هذا الجهاز — حاول مرة أخرى.",
   },
   englishLabel: { en: "English", ar: "الإنجليزية" },
   arabicLabel: { en: "Arabic", ar: "العربية" },
@@ -47,8 +61,8 @@ export const settingsContent = {
   },
   saveButton: { en: "Save (demo)", ar: "حفظ (تجريبي)" },
   savedMessage: {
-    en: "Demo complete — profile values were not saved. Your language choice is remembered on this device.",
-    ar: "اكتمل التجريبي — لم تُحفظ قيم الملف. اختيار اللغة محفوظ على هذا الجهاز.",
+    en: "Demo complete — profile values were not saved. Language is saved separately, above.",
+    ar: "اكتمل التجريبي — لم تُحفظ قيم الملف. اللغة تُحفظ بشكل منفصل أعلاه.",
   },
   languageToggle: { en: "العربية", ar: "English" },
   footer: {

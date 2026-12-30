@@ -4,7 +4,36 @@ Status vocabulary: NOT STARTED / IN PROGRESS / IN REVIEW / APPROVED /
 EXPORTED / VERIFIED / BLOCKED - INFORMATION REQUIRED.
 Rule: one stage at a time, stop at each gate for mu's explicit approve.
 
-## V23 (2026-12-29, in-stack only, staged locally, NOT pushed)
+## V24 (2026-12-30, in-stack only, staged locally, NOT pushed)
+Settings language now saves to the signed-in account — the saving
+action V23 owed. New `src/auth/accountLanguageServer.ts`:
+`updateMyPreferredLanguage`, authenticated only, updates always
+`context.user.id` (never a client-supplied id — strict zod schema
+and pure `validatePreferredLanguageUpdate` both reject extra
+fields), accepts exactly 'en' | 'ar' | null (null clears back to
+unknown = bilingual emails), returns the stored value. Spec in new
+`src/auth/accountLanguage.wasp.ts` (entities: User only), wired in
+main.wasp.ts. Settings radios apply on device immediately and save
+to the account; status (saving / saved / could-not-save, EN+AR)
+shows beside the radios, latest choice wins, a failed save is
+never claimed — device choice still applies. Copy updated honestly:
+profile values still demo/unsaved, language is the exception;
+account emails remain bilingual until the ADR-004 one-language
+send path is decided. Migration still NOT applied — do not deploy
+this schema until it runs; saving will fail honestly until then.
+Verified: bun test logistics+auth 98/98 across 16 files (+3),
+strict tsc clean on touched pure modules (probe exit 2),
+`wasp compile` PASSED with V24 overlay (Wasp 0.27, Node 26.15.1;
+generated updateMyPreferredLanguage action/route present). E2E
+settings-save spec written, NOT RUN (Postgres + migration).
+Landed: through V23 at e44ff5a on PR #1 (mu chose the fresh push
+2026-12-30). Staged: V24 locally — push paths in
+PUSH-PATHS-V24.md; re-verify head is e44ff5a immediately before
+any push, raise approval only when mu explicitly chooses push.
+Build/screenshot/CI blockers and mu decisions unchanged; handover
+NO-GO.
+
+## V23 (2026-12-29, in-stack only; landed e44ff5a on PR #1, 2026-12-30)
 Account-level stored language (the V20–V22 owed remainder, as far as
 it goes without mu decisions): nullable `User.preferredLanguage`
 ('en'|'ar' validated in code, null = unknown) in schema.prisma —

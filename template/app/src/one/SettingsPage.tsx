@@ -1,10 +1,14 @@
 // Settings/profile prototype (Stage 4/6). Internal, authRequired route
-// /one/settings. Profile values are demo-only and nothing is saved to
-// an account; the language radios apply the shared device preference
-// immediately (V22, auth/useLang). Role/division are
-// admin-assigned and shown read-only; medical access stays
-// Medical-Coordinator-only.
-import { useState, type FormEvent } from "react";
+// /one/settings. Profile values are demo-only and are not saved; the
+// language radios apply the shared device preference immediately
+// (V22, auth/useLang) and, since V24, save the same choice to the
+// signed-in account via updateMyPreferredLanguage — status is shown
+// beside the radios, and a failed save is never claimed as saved.
+// Role/division are admin-assigned and shown read-only; medical
+// access stays Medical-Coordinator-only.
+import { useRef, useState, type FormEvent } from "react";
+import { updateMyPreferredLanguage } from "wasp/client/operations";
+import type { Lang } from "../auth/authContent";
 import { setLang, useLang } from "../auth/useLang";
 import { settingsContent } from "./settingsContent";
 import { OneShell } from "./OneShell";
@@ -12,12 +16,32 @@ import { OneShell } from "./OneShell";
 export function SettingsPage() {
   const [lang, toggleLang] = useLang();
   const [saved, setSaved] = useState(false);
+  const [languageSave, setLanguageSave] = useState<
+    "idle" | "saving" | "saved" | "failed"
+  >("idle");
+  // Only the latest choice may report its result; an earlier slow
+  // save finishing after a newer one must not overwrite the status.
+  const languageSaveSeq = useRef(0);
   const t = (s: { en: string; ar: string }) => s[lang];
   const c = settingsContent;
   const inputCls =
     "mt-2 min-h-11 w-full rounded-xl border border-[#ddd6c4] bg-[#f7f5ef] px-3 py-2";
   const cardCls =
     "mt-6 rounded-2xl border border-[#ddd6c4] bg-white p-5 shadow-sm";
+
+  async function onLanguageChange(next: Lang) {
+    setLang(next); // device choice applies immediately, save or not
+    const seq = ++languageSaveSeq.current;
+    setLanguageSave("saving");
+    try {
+      const result = await updateMyPreferredLanguage({ language: next });
+      if (languageSaveSeq.current !== seq) return;
+      setLanguageSave(result.preferredLanguage === next ? "saved" : "failed");
+    } catch {
+      if (languageSaveSeq.current !== seq) return;
+      setLanguageSave("failed");
+    }
+  }
 
   function onSubmit(e: FormEvent) {
     e.preventDefault(); // demo: nothing saved
@@ -77,15 +101,26 @@ export function SettingsPage() {
             <h2 className="text-xl font-bold">{t(c.languageTitle)}</h2>
             <div className="mt-4 flex flex-wrap gap-6">
               <label className="flex items-center gap-2">
-                <input type="radio" name="language" value="en" checked={lang === "en"} onChange={() => setLang("en")} className="h-5 w-5" />
+                <input type="radio" name="language" value="en" checked={lang === "en"} onChange={() => void onLanguageChange("en")} className="h-5 w-5" />
                 {t(c.englishLabel)}
               </label>
               <label className="flex items-center gap-2">
-                <input type="radio" name="language" value="ar" checked={lang === "ar"} onChange={() => setLang("ar")} className="h-5 w-5" />
+                <input type="radio" name="language" value="ar" checked={lang === "ar"} onChange={() => void onLanguageChange("ar")} className="h-5 w-5" />
                 {t(c.arabicLabel)}
               </label>
             </div>
             <p className="mt-4 text-sm text-[#5b6b62]">{t(c.languageNote)}</p>
+            <div aria-live="polite">
+              {languageSave === "saving" && (
+                <p className="mt-3 text-sm font-bold" role="status">{t(c.languageSaving)}</p>
+              )}
+              {languageSave === "saved" && (
+                <p className="mt-3 rounded-xl border border-[#012a1c]/25 bg-[#eef6f0] px-4 py-3" role="status">{t(c.languageSaved)}</p>
+              )}
+              {languageSave === "failed" && (
+                <p className="mt-3 rounded-xl border border-[#ebbb66] bg-[#fff8e6] px-4 py-3" role="alert">{t(c.languageSaveFailed)}</p>
+              )}
+            </div>
           </section>
 
           <section aria-label={t(c.notificationsTitle)} className={cardCls}>

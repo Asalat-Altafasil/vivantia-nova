@@ -54,11 +54,16 @@ test.describe("VIVANTIA NOVA public demo routes", () => {
 //   for audit:read roles; driver sees only driver-allowed actions.
 test.fixme("authenticated ONE shell role visibility", async () => {});
 
-// V23: Settings language note must say device-only here, account
-// language stored at signup — never claim account saving works.
-// WRITTEN, NOT RUN (needs app + Postgres + seeded user).
-test.fixme("settings language note honest EN+AR (V23)", async () => {
-  // login seeded user -> /one/settings: expect /does not update your
-  // account yet/; switch Arabic: expect /لا يحدّث حسابك بعد/;
-  // language radios still apply immediately and persist on device.
+// V24: Settings language radios save to the signed-in account
+// (updateMyPreferredLanguage) with honest status beside the radios.
+// WRITTEN, NOT RUN (needs app + Postgres + migration + seeded user).
+test.fixme("settings language saves to account EN+AR (V24)", async () => {
+  // login seeded user -> /one/settings: choose Arabic, expect RTL
+  // immediately and /حُفظت اللغة في حسابك/; reload, account language
+  // is 'ar' (read back via a fresh login/session check); choose
+  // English, expect /Language saved to your account/.
+  // Failure path (action blocked / migration missing): expect the
+  // could-not-save message EN+AR and NO saved claim, while the
+  // device choice still applies. The action must never accept a
+  // client-supplied user id (covered by unit tests, V24).
 });
