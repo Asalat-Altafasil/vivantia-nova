@@ -4,7 +4,38 @@ Status vocabulary: NOT STARTED / IN PROGRESS / IN REVIEW / APPROVED /
 EXPORTED / VERIFIED / BLOCKED - INFORMATION REQUIRED.
 Rule: one stage at a time, stop at each gate for mu's explicit approve.
 
-## V28 (2026-12-31, in-stack only, staged locally, NOT pushed)
+## V29 (2026-12-31, in-stack only, staged locally, NOT pushed)
+Guarded public-intake core — the /request counterpart to V28's
+tracking guard, built pure and deliberately unwired. New
+`src/logistics/publicIntake.ts`: guardedPublicIntake with injected
+rate-limit store + save; rate-limit attempt recorded first
+(malformed/honeypot count, blocked never validates/saves) against a
+caller-supplied privacy-minimised key (fail closed, never keyed by
+email/name/raw IP); honeypot returns identical accepted outcome,
+nothing saved; strict bilingual field validation (values never
+echoed, unknown fields ignored never copied, control chars
+rejected); MEDICAL division coordination-only accepted without
+details, smuggled medical fields rejected with bilingual warning,
+never stored; save failure generic unavailable, no leak. +12 tests
+(suite 136/136, 19 files). Verified: tests 136/136, strict tsc
+clean (probe exit 2), `wasp compile` PASSED with V29 overlay
+(Wasp 0.27/Node 26.15.1). Design + wiring prerequisites in
+docs/vivantia-nova/PUBLIC-INTAKE-GUARD-DESIGN.md (PROPOSED).
+NOT wired into IntakePage/any action; /request remains a labelled
+demo, public intake NOT live. Wiring owed privacy-minimised key
+source (Stage 2), persistence/retention/PDPL decisions, spam
+controls, coordinator facts (REQUIRED), privacy legal review.
+Truth fix: V28 LANDED on PR #1 as c58ce10 on 2026-12-31 on mu's
+explicit push choice (head verified 3202f8f before, c58ce10 after,
+main untouched); earlier "staged, NOT pushed" notes under V28
+below are history, superseded by this entry.
+Landed: through V28 at c58ce10 on PR #1. Staged: V29 locally —
+push paths in PUSH-PATHS-V29.md; re-verify head is c58ce10
+immediately before any push, raise approval only when mu
+explicitly chooses push. Do not touch main.
+Handover NO-GO; build/screenshot/CI blockers unchanged.
+
+## V28 (2026-12-31, in-stack only; landed c58ce10 on PR #1, 2026-12-31)
 Guarded public-tracking core — the composition the rate-limit policy
 (V18), store adapter (V19) and coarse-status copy were waiting for,
 built pure and deliberately unwired. New
