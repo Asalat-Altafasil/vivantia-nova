@@ -4,7 +4,38 @@ Status vocabulary: NOT STARTED / IN PROGRESS / IN REVIEW / APPROVED /
 EXPORTED / VERIFIED / BLOCKED - INFORMATION REQUIRED.
 Rule: one stage at a time, stop at each gate for mu's explicit approve.
 
-## V29 (2026-12-31, in-stack only, staged locally, NOT pushed)
+## V30 (2026-12-31, in-stack only, staged locally, NOT pushed)
+Guarded notification-dispatch core — Stage 8 composition over the
+notify.ts templates, built pure and deliberately unwired. New
+`src/logistics/notificationDispatch.ts`: guardedNotificationDispatch
+with injected sender + optional dedupe store; medical-restricted or
+MEDICAL-division events suppressed on every channel (incl. WhatsApp)
+before anything else; smuggled sensitive fields (medical notes,
+diagnosis, patient/customer name, address, free-text body/subject)
+rejected bilingually, never copied or echoed; runtime validation of
+kind/channel/reference/recipient/state; stored en/ar sends one
+language, unknown/unset/invalid bilingual fallback, never guessed;
+duplicate not re-sent, dedupe-check failure fails closed (nothing
+sent), sender failure generic unavailable no leak, outcomes carry
+kind/channel/language mode only. +13 tests (suite 149/149, 20
+files). Verified: tests 149/149, strict tsc clean (probe exit 2),
+`wasp compile` PASSED with V30 overlay (Wasp 0.27/Node 26.15.1).
+Design + wiring prerequisites in
+docs/vivantia-nova/NOTIFICATION-DISPATCH-DESIGN.md (PROPOSED).
+NOT wired into any action/job/provider; notifications NOT live.
+Wiring owed provider/channel + sender identity decisions (mu,
+REQUIRED), PDPL/retention review, event source, migration.
+Truth fix: V29 LANDED on PR #1 as 545080e on 2026-12-31 on mu's
+explicit push choice (head verified c58ce10 before, 545080e after,
+main untouched); earlier "staged, NOT pushed" notes under V29
+below are history, superseded by this entry.
+Landed: through V29 at 545080e on PR #1. Staged: V30 locally —
+push paths in PUSH-PATHS-V30.md; re-verify head is 545080e
+immediately before any push, raise approval only when mu
+explicitly chooses push. Do not touch main.
+Handover NO-GO; build/screenshot/CI blockers unchanged.
+
+## V29 (2026-12-31, in-stack only; landed 545080e on PR #1, 2026-12-31)
 Guarded public-intake core — the /request counterpart to V28's
 tracking guard, built pure and deliberately unwired. New
 `src/logistics/publicIntake.ts`: guardedPublicIntake with injected
