@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  accountLanguageClearOutcome,
+  accountLanguageDisplay,
   accountLanguageFromSignupData,
+  accountLanguageSaveOutcome,
   normalizeAccountLanguage,
   resolveEmailLanguage,
   validatePreferredLanguageUpdate,
@@ -64,4 +67,50 @@ test("settings update rejects any client-supplied target user", () => {
     validatePreferredLanguageUpdate({ language: "ar", id: "someone-else" }),
     { ok: false },
   );
+});
+
+test("settings display shows exact en/ar as the stored account language", () => {
+  assert.deepEqual(accountLanguageDisplay("en"), { kind: "set", lang: "en" });
+  assert.deepEqual(accountLanguageDisplay("ar"), { kind: "set", lang: "ar" });
+});
+
+test("settings display shows null/undefined/invalid as not set, never guessed", () => {
+  for (const value of [null, undefined, "", "EN", "arabic", "fr", 1, true, {}, ["ar"]]) {
+    assert.deepEqual(accountLanguageDisplay(value), { kind: "not-set" });
+  }
+});
+
+test("save outcome succeeds only when the returned value matches the request", () => {
+  assert.deepEqual(accountLanguageSaveOutcome("ar", { preferredLanguage: "ar" }), {
+    ok: true,
+    display: { kind: "set", lang: "ar" },
+    deviceLanguage: "unchanged",
+  });
+  for (const result of [{ preferredLanguage: "en" }, { preferredLanguage: null }, {}, null, undefined, "ar"]) {
+    assert.deepEqual(accountLanguageSaveOutcome("ar", result), {
+      ok: false,
+      display: null,
+      deviceLanguage: "unchanged",
+    });
+  }
+});
+
+test("clear outcome succeeds only when the returned preferredLanguage is null", () => {
+  assert.deepEqual(accountLanguageClearOutcome({ preferredLanguage: null }), {
+    ok: true,
+    display: { kind: "not-set" },
+    deviceLanguage: "unchanged",
+  });
+  for (const result of [{ preferredLanguage: "ar" }, { preferredLanguage: "en" }, {}, null, undefined, "cleared"]) {
+    assert.deepEqual(accountLanguageClearOutcome(result), {
+      ok: false,
+      display: null,
+      deviceLanguage: "unchanged",
+    });
+  }
+});
+
+test("clearing never implies a device-language change", () => {
+  assert.equal(accountLanguageClearOutcome({ preferredLanguage: null }).deviceLanguage, "unchanged");
+  assert.equal(accountLanguageClearOutcome({ preferredLanguage: "ar" }).deviceLanguage, "unchanged");
 });

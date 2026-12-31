@@ -4,7 +4,64 @@ Status vocabulary: NOT STARTED / IN PROGRESS / IN REVIEW / APPROVED /
 EXPORTED / VERIFIED / BLOCKED - INFORMATION REQUIRED.
 Rule: one stage at a time, stop at each gate for mu's explicit approve.
 
-## V25 (2026-12-30, in-stack only, staged locally, NOT pushed)
+## V27 (2026-12-31, in-stack only, staged locally, NOT pushed)
+ADR-004 one-language email send path — pure core built, wiring still
+mu's decision. New `src/auth/email-and-pass/emailSendPath.ts`:
+sendAuthEmail with injected lookupPreferredLanguage + sender; stored
+en/ar sends one language via the V23 builders, unknown/unset/invalid
+or lookup failure falls back bilingual and still sends, result
+metadata mode/lang only (never link/address/stored value), sender
+failure generic with no leak. +7 tests (suite 113/113, 17 files).
+Verified: tests 113/113, strict tsc clean (probe exit 2), wasp compile PASSED with V26+V27 overlay (Wasp 0.27/Node 26.15.1). Design + wiring options + prerequisites in
+docs/vivantia-nova/EMAIL-SEND-PATH-DESIGN.md (PROPOSED). Actual
+emails stay bilingual; sender/domain REQUIRED; migration NOT
+applied; one-language emails NOT claimed to work in production.
+Landed: through V25 at f7e3c7a on PR #1. Staged: V26+V27 locally,
+combined push paths in PUSH-PATHS-V27.md; re-verify head f7e3c7a
+before any push, approval only on mu's explicit push choice.
+Handover NO-GO; build/screenshot/CI blockers unchanged.
+
+## V26 (2026-12-31, in-stack only, staged locally, NOT pushed)
+Account-language chain completed in Settings — the UI gap V23–V25
+left. Settings now shows the stored account language, read from the
+signed-in user via useAuth (user.preferredLanguage), validated
+strictly: only exact 'en'/'ar' count as set; null/undefined/invalid
+display "Not set / غير مضبوطة", never guessed from the device. New
+"Clear account language / مسح لغة الحساب" control calls the existing
+updateMyPreferredLanguage({ language: null }) — back to unknown =
+bilingual account emails — and does NOT change this device's
+language (radios/UI unchanged; copy says so plainly EN+AR). Clear
+is disabled when no account language is set or while a save/clear
+is in flight. Status beside the control (clearing / cleared /
+could-not-clear, EN+AR, aria-live); a failed clear is never claimed
+as cleared. Latest action wins: the languageSaveSeq guard now
+covers save and clear, so a slow earlier action cannot overwrite a
+newer status or displayed account state. Displayed state updates
+truthfully after a successful radio save (saved value) and after a
+successful clear (not set); on failure it keeps the last known
+stored value. Pure helpers in accountLanguage.ts
+(accountLanguageDisplay, accountLanguageSaveOutcome,
+accountLanguageClearOutcome — clear succeeds only when the returned
+preferredLanguage is null; deviceLanguage modelled "unchanged").
+Migration still NOT applied — reads may show not-set and
+saves/clears may fail honestly until it runs; device choice stands;
+account emails stay bilingual pending the ADR-004 one-language
+send path. One-language emails are NOT claimed to work.
+Verified: bun test logistics+auth 106/106 across 16 files (+5),
+strict tsc clean on touched pure modules (probe exit 2),
+`wasp compile` PASSED with V26 overlay (Wasp 0.27,
+Node 26.15.1; SettingsPage/useAuth type-checked). E2E Settings account-language specs written
+(test.fixme: shown/not-set, clear EN, clear AR, failed clear not
+claimed), NOT RUN (Postgres + migration).
+Landed: through V25 at f7e3c7a on PR #1 (mu chose the push
+2026-12-31; head verified c02b070 before). Staged: V26 locally —
+push paths in PUSH-PATHS-V26.md; re-verify head is f7e3c7a
+immediately before any push, raise approval only when mu
+explicitly chooses push. Do not touch main.
+Build/screenshot/CI blockers and mu decisions unchanged; handover
+NO-GO.
+
+## V25 (2026-12-30, in-stack only; landed f7e3c7a on PR #1, 2026-12-31)
 Account language applied on login — the reading side V23/V24 owed.
 New `src/auth/AccountLanguageSync.tsx`, mounted once at the app root
 (staged `src/client/App.tsx`, additions-only +2 lines vs the repo
@@ -29,9 +86,9 @@ Node 26.15.1; App.tsx/AccountLanguageSync type-checked, AuthUser
 carries preferredLanguage). E2E login-language specs written
 (test.fixme, seeded user), NOT RUN (Postgres + migration).
 Landed: through V24 at c02b070 on PR #1 (mu chose the push
-2026-12-30). Staged: V25 locally — push paths in
-PUSH-PATHS-V25.md; re-verify head is c02b070 immediately before
-any push, raise approval only when mu explicitly chooses push.
+2026-12-30); V25 itself landed f7e3c7a on 2026-12-31 on mu's push
+choice (head verified c02b070 before). Push paths were in
+PUSH-PATHS-V25.md.
 Build/screenshot/CI blockers and mu decisions unchanged; handover
 NO-GO.
 

@@ -3,8 +3,12 @@
 // choice applies on this device immediately and, since V24, also
 // saves to the signed-in account (User.preferredLanguage, migration
 // still unapplied — a failed save is reported honestly, never
-// claimed). Account emails stay bilingual until the ADR-004
-// one-language send path is decided.
+// claimed). Since V26 Settings also shows the stored account
+// language and can clear it (back to unknown = bilingual account
+// emails; this device's language is unchanged by clearing).
+// Account emails stay bilingual until the ADR-004 one-language
+// send path is decided — clearing changes nothing about sending
+// today, it only removes the stored preference.
 export const settingsContent = {
   brand: { en: "VIVANTIA NOVA ONE", ar: "فيفانتيا نوفا ONE" },
   prototypeBadge: { en: "PLANNED — PROTOTYPE", ar: "مخطط — نموذج أولي" },
@@ -44,6 +48,38 @@ export const settingsContent = {
   languageSaveFailed: {
     en: "Could not save the language to your account. Your choice still applies on this device — please try again.",
     ar: "تعذّر حفظ اللغة في حسابك. اختيارك ما زال مطبَّقاً على هذا الجهاز — حاول مرة أخرى.",
+  },
+  accountLanguageLabel: {
+    en: "Account language",
+    ar: "لغة الحساب",
+  },
+  accountLanguageNotSet: {
+    en: "Not set",
+    ar: "غير مضبوطة",
+  },
+  clearAccountLanguageButton: {
+    en: "Clear account language",
+    ar: "مسح لغة الحساب",
+  },
+  clearAccountLanguageAria: {
+    en: "Clear the language stored on your account",
+    ar: "مسح اللغة المحفوظة في حسابك",
+  },
+  clearAccountLanguageNote: {
+    en: "Clearing removes the language stored on your account, so account emails return to bilingual (English and Arabic). This device's language does not change.",
+    ar: "المسح يزيل اللغة المحفوظة في حسابك، فتعود رسائل الحساب ثنائية اللغة (الإنجليزية والعربية). لغة هذا الجهاز لا تتغير.",
+  },
+  languageClearing: {
+    en: "Clearing account language…",
+    ar: "جارٍ مسح لغة الحساب…",
+  },
+  languageCleared: {
+    en: "Account language cleared. Account emails are bilingual; this device's language is unchanged.",
+    ar: "مُسحت لغة الحساب. رسائل الحساب ثنائية اللغة؛ ولغة هذا الجهاز لم تتغير.",
+  },
+  languageClearFailed: {
+    en: "Could not clear the account language. It is still stored on your account — please try again.",
+    ar: "تعذّر مسح لغة الحساب. ما زالت محفوظة في حسابك — حاول مرة أخرى.",
   },
   englishLabel: { en: "English", ar: "الإنجليزية" },
   arabicLabel: { en: "Arabic", ar: "العربية" },

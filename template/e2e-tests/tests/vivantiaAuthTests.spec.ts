@@ -167,3 +167,47 @@ test.describe("VIVANTIA NOVA account language on login (V25)", () => {
     await page.goto("/login");
   });
 });
+
+/**
+ * V26 account language in Settings — WRITTEN, NOT RUN (needs app +
+ * Postgres with the User.preferredLanguage migration applied and a
+ * seeded signed-in user; unavailable in the build sandbox). Settings
+ * shows the stored account language (strict en/ar, otherwise "not
+ * set") and can clear it back to unknown = bilingual account
+ * emails, without changing this device's language; a failed clear
+ * is never claimed as cleared.
+ */
+test.describe("VIVANTIA NOVA account language in Settings (V26)", () => {
+  test.fixme("Settings shows the stored account language, or not set", async ({ page }) => {
+    // Seed: user with preferredLanguage='ar'. Open /one/settings in
+    // English; expect "Account language: Arabic". Seed null instead:
+    // expect "Account language: Not set" and the clear button disabled.
+    await page.goto("/one/settings");
+    await expect(page.getByText(/Account language:/)).toBeVisible();
+  });
+
+  test.fixme("clear flow in English keeps this device's language", async ({ page }) => {
+    // Seed: preferredLanguage='ar', device 'en'. Click "Clear account
+    // language"; expect "Account language: Not set", the cleared
+    // status (bilingual emails, device unchanged), html still
+    // lang=en/dir=ltr, and the English radio still checked.
+    await page.goto("/one/settings");
+    await page.getByRole("button", { name: /Clear account language/ }).click();
+  });
+
+  test.fixme("clear flow in Arabic keeps this device's language", async ({ page }) => {
+    // Seed: preferredLanguage='en', device 'ar'. Open
+    // /one/settings?lang=ar; expect "لغة الحساب: الإنجليزية", click
+    // "مسح لغة الحساب", expect "لغة الحساب: غير مضبوطة", the Arabic
+    // cleared status, and html still lang=ar/dir=rtl.
+    await page.goto("/one/settings?lang=ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  });
+
+  test.fixme("failed clear is never claimed as cleared", async ({ page }) => {
+    // Force updateMyPreferredLanguage to fail (route abort / DB down):
+    // expect the could-not-clear alert EN and AR, the stored account
+    // language still displayed, and no cleared status.
+    await page.goto("/one/settings");
+  });
+});

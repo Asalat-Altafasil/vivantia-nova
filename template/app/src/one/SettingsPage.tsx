@@ -4,10 +4,23 @@
 // (V22, auth/useLang) and, since V24, save the same choice to the
 // signed-in account via updateMyPreferredLanguage — status is shown
 // beside the radios, and a failed save is never claimed as saved.
-// Role/division are admin-assigned and shown read-only; medical
-// access stays Medical-Coordinator-only.
+// Since V26 the stored account language is shown (read from the
+// signed-in user, strict en/ar only, otherwise "not set") and can be
+// cleared back to unknown (bilingual account emails) without
+// changing this device's language. Migration still unapplied, so
+// reads/saves/clears may fail or show not-set until it runs — the
+// device choice stands; account emails stay bilingual pending the
+// ADR-004 one-language send path. Role/division are admin-assigned
+// and shown read-only; medical access stays Medical-Coordinator-only.
 import { useRef, useState, type FormEvent } from "react";
+import { useAuth } from "wasp/client/auth";
 import { updateMyPreferredLanguage } from "wasp/client/operations";
+import {
+  accountLanguageClearOutcome,
+  accountLanguageDisplay,
+  accountLanguageSaveOutcome,
+  type AccountLanguageDisplay,
+} from "../auth/accountLanguage";
 import type { Lang } from "../auth/authContent";
 import { setLang, useLang } from "../auth/useLang";
 import { settingsContent } from "./settingsContent";
@@ -15,12 +28,22 @@ import { OneShell } from "./OneShell";
 
 export function SettingsPage() {
   const [lang, toggleLang] = useLang();
+  const { data: user } = useAuth();
   const [saved, setSaved] = useState(false);
   const [languageSave, setLanguageSave] = useState<
-    "idle" | "saving" | "saved" | "failed"
+    "idle" | "saving" | "saved" | "failed" | "clearing" | "cleared" | "clearFailed"
   >("idle");
-  // Only the latest choice may report its result; an earlier slow
-  // save finishing after a newer one must not overwrite the status.
+  // Last account-language state confirmed by a successful save/clear
+  // this visit; null = follow the signed-in user record. Failures
+  // never touch it, so the display keeps the last known stored value.
+  const [confirmedAccountLanguage, setConfirmedAccountLanguage] =
+    useState<AccountLanguageDisplay | null>(null);
+  const accountLanguage =
+    confirmedAccountLanguage ??
+    accountLanguageDisplay(user?.preferredLanguage);
+  // Only the latest action may report its result; an earlier slow
+  // save/clear finishing after a newer one must not overwrite the
+  // status or the displayed account state.
   const languageSaveSeq = useRef(0);
   const t = (s: { en: string; ar: string }) => s[lang];
   const c = settingsContent;
@@ -36,10 +59,29 @@ export function SettingsPage() {
     try {
       const result = await updateMyPreferredLanguage({ language: next });
       if (languageSaveSeq.current !== seq) return;
-      setLanguageSave(result.preferredLanguage === next ? "saved" : "failed");
+      const outcome = accountLanguageSaveOutcome(next, result);
+      if (outcome.display) setConfirmedAccountLanguage(outcome.display);
+      setLanguageSave(outcome.ok ? "saved" : "failed");
     } catch {
       if (languageSaveSeq.current !== seq) return;
       setLanguageSave("failed");
+    }
+  }
+
+  async function onClearAccountLanguage() {
+    // Account only: no setLang — this device's language, the radios,
+    // and the current UI stay exactly as they are.
+    const seq = ++languageSaveSeq.current;
+    setLanguageSave("clearing");
+    try {
+      const result = await updateMyPreferredLanguage({ language: null });
+      if (languageSaveSeq.current !== seq) return;
+      const outcome = accountLanguageClearOutcome(result);
+      if (outcome.display) setConfirmedAccountLanguage(outcome.display);
+      setLanguageSave(outcome.ok ? "cleared" : "clearFailed");
+    } catch {
+      if (languageSaveSeq.current !== seq) return;
+      setLanguageSave("clearFailed");
     }
   }
 
@@ -120,6 +162,38 @@ export function SettingsPage() {
               {languageSave === "failed" && (
                 <p className="mt-3 rounded-xl border border-[#ebbb66] bg-[#fff8e6] px-4 py-3" role="alert">{t(c.languageSaveFailed)}</p>
               )}
+            </div>
+            <div className="mt-5 border-t border-[#ddd6c4] pt-4">
+              <p className="font-bold">
+                {t(c.accountLanguageLabel)}:{" "}
+                <span className="font-normal">
+                  {accountLanguage.kind === "set"
+                    ? t(accountLanguage.lang === "ar" ? c.arabicLabel : c.englishLabel)
+                    : t(c.accountLanguageNotSet)}
+                </span>
+              </p>
+              <button type="button" onClick={() => void onClearAccountLanguage()}
+                aria-label={t(c.clearAccountLanguageAria)}
+                disabled={
+                  accountLanguage.kind !== "set" ||
+                  languageSave === "saving" ||
+                  languageSave === "clearing"
+                }
+                className="mt-3 min-h-11 rounded-full border border-[#012a1c] px-5 py-2 font-bold text-[#012a1c] disabled:cursor-not-allowed disabled:opacity-45">
+                {t(c.clearAccountLanguageButton)}
+              </button>
+              <p className="mt-3 text-sm text-[#5b6b62]">{t(c.clearAccountLanguageNote)}</p>
+              <div aria-live="polite">
+                {languageSave === "clearing" && (
+                  <p className="mt-3 text-sm font-bold" role="status">{t(c.languageClearing)}</p>
+                )}
+                {languageSave === "cleared" && (
+                  <p className="mt-3 rounded-xl border border-[#012a1c]/25 bg-[#eef6f0] px-4 py-3" role="status">{t(c.languageCleared)}</p>
+                )}
+                {languageSave === "clearFailed" && (
+                  <p className="mt-3 rounded-xl border border-[#ebbb66] bg-[#fff8e6] px-4 py-3" role="alert">{t(c.languageClearFailed)}</p>
+                )}
+              </div>
             </div>
           </section>
 
