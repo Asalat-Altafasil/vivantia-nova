@@ -4,7 +4,47 @@ Status vocabulary: NOT STARTED / IN PROGRESS / IN REVIEW / APPROVED /
 EXPORTED / VERIFIED / BLOCKED - INFORMATION REQUIRED.
 Rule: one stage at a time, stop at each gate for mu's explicit approve.
 
-## V27 (2026-12-31, in-stack only, staged locally, NOT pushed)
+## V28 (2026-12-31, in-stack only, staged locally, NOT pushed)
+Guarded public-tracking core — the composition the rate-limit policy
+(V18), store adapter (V19) and coarse-status copy were waiting for,
+built pure and deliberately unwired. New
+`src/logistics/publicTracking.ts`: guardedPublicTracking with
+injected rateLimitStore + lookup; rate-limit attempt recorded first
+(malformed input counts, blocked attempts never look up) against a
+caller-supplied already privacy-minimised/hashed key — missing/
+empty/non-string key or unusable clock fails closed, no fallback to
+keying by the reference, core never sees a raw IP or uses the raw
+reference as a key. Reference trim+uppercase, same 3-32 char shape
+as validate.ts. Found = coarse status only (Received/Preparing/
+On its way/Delivered EN/AR, internal stages indistinguishable) +
+generic service label "VIVANTIA NOVA service / خدمة فيفانتيا نوفا";
+never division/address/name/medical, reference never echoed, extra
+lookup-row fields ignored. Unknown, medical-restricted, malformed,
+exception/on-hold/cancelled, unrecognised state and lookup failure
+all collapse to the identical generic not-found outcome (no
+existence leak; medical Restricted/coordinator-only). Blocked =
+generic bilingual message + retryAfterSeconds from the existing
+PROPOSED policy. +11 tests (suite 124/124, 18 files). Verified:
+tests 124/124, strict tsc clean on publicTracking + test (probe
+exit 2), `wasp compile` PASSED with V28 overlay (Wasp 0.27/
+Node 26.15.1). Design + wiring prerequisites in
+docs/vivantia-nova/PUBLIC-TRACKING-GUARD-DESIGN.md (PROPOSED).
+NOT wired into publicTrackingQuery/PublicTrackingPage; public
+tracking is NOT live or protected in production. Wiring owed a
+privacy-minimised key source (Stage 2 hosting decision), shared
+store for multi-instance, policy confirmation, coordinator contact
+facts (REQUIRED).
+Truth fix: V26+V27 LANDED on PR #1 as 3202f8f on 2026-12-31 on mu's
+explicit push choice (head verified f7e3c7a before, 3202f8f after,
+main untouched); earlier "staged, NOT pushed" notes under V26/V27
+below are history, superseded by this entry.
+Landed: through V27 at 3202f8f on PR #1. Staged: V28 locally —
+push paths in PUSH-PATHS-V28.md; re-verify head is 3202f8f
+immediately before any push, raise approval only when mu
+explicitly chooses push. Do not touch main.
+Handover NO-GO; build/screenshot/CI blockers unchanged.
+
+## V27 (2026-12-31, in-stack only; landed 3202f8f on PR #1 with V26, 2026-12-31)
 ADR-004 one-language email send path — pure core built, wiring still
 mu's decision. New `src/auth/email-and-pass/emailSendPath.ts`:
 sendAuthEmail with injected lookupPreferredLanguage + sender; stored
@@ -16,12 +56,12 @@ Verified: tests 113/113, strict tsc clean (probe exit 2), wasp compile PASSED wi
 docs/vivantia-nova/EMAIL-SEND-PATH-DESIGN.md (PROPOSED). Actual
 emails stay bilingual; sender/domain REQUIRED; migration NOT
 applied; one-language emails NOT claimed to work in production.
-Landed: through V25 at f7e3c7a on PR #1. Staged: V26+V27 locally,
-combined push paths in PUSH-PATHS-V27.md; re-verify head f7e3c7a
-before any push, approval only on mu's explicit push choice.
+(Historical, superseded by V28 truth fix above: at build time landed
+through V25 at f7e3c7a, V26+V27 staged locally; both then landed
+3202f8f on PR #1 on mu's push choice, 2026-12-31.)
 Handover NO-GO; build/screenshot/CI blockers unchanged.
 
-## V26 (2026-12-31, in-stack only, staged locally, NOT pushed)
+## V26 (2026-12-31, in-stack only; landed 3202f8f on PR #1 with V27, 2026-12-31)
 Account-language chain completed in Settings — the UI gap V23–V25
 left. Settings now shows the stored account language, read from the
 signed-in user via useAuth (user.preferredLanguage), validated
@@ -53,11 +93,9 @@ strict tsc clean on touched pure modules (probe exit 2),
 Node 26.15.1; SettingsPage/useAuth type-checked). E2E Settings account-language specs written
 (test.fixme: shown/not-set, clear EN, clear AR, failed clear not
 claimed), NOT RUN (Postgres + migration).
-Landed: through V25 at f7e3c7a on PR #1 (mu chose the push
-2026-12-31; head verified c02b070 before). Staged: V26 locally —
-push paths in PUSH-PATHS-V26.md; re-verify head is f7e3c7a
-immediately before any push, raise approval only when mu
-explicitly chooses push. Do not touch main.
+(Historical, superseded by V28 truth fix above: at build time landed
+through V25 at f7e3c7a, V26 staged locally; V26+V27 then landed
+3202f8f on PR #1 on mu's push choice, 2026-12-31. Do not touch main.)
 Build/screenshot/CI blockers and mu decisions unchanged; handover
 NO-GO.
 
@@ -357,7 +395,7 @@ strict tsc exit 0 on new pure modules. Wasp build UNVERIFIED.
 
 ## Next prompt (ready to run, build verification)
 ```text
-[Next gates] Follow the Global Rules. Branch: stage-04-vivantia-nova-landing (PR #1, head a23affc + V19 staged).
+[Next gates] Follow the Global Rules. Branch: stage-04-vivantia-nova-landing (PR #1, head 3202f8f through V27; V28 staged locally).
 Compile already PASSED (2026-12-26). Remaining: mu decides email sender
 (unblocks wasp build), ADRs, palette, first-revenue, fleet, company
 facts; add .github/workflows/ci.yml manually for CI; screenshots need
