@@ -4,7 +4,40 @@ Status vocabulary: NOT STARTED / IN PROGRESS / IN REVIEW / APPROVED /
 EXPORTED / VERIFIED / BLOCKED - INFORMATION REQUIRED.
 Rule: one stage at a time, stop at each gate for mu's explicit approve.
 
-## V30 (2026-12-31, in-stack only, staged locally, NOT pushed)
+## V31 (2027-01-01, in-stack only, staged locally, NOT pushed)
+Guarded document-access core — Stage 8 composition over
+documents.ts + rbac.ts + audit.ts, built pure and deliberately
+unwired. New `src/logistics/documentAccess.ts`:
+guardedDocumentAccess with server-resolved actor + injected lookup,
+audit sink and signed-URL minter; client-supplied actor/role/
+division/classification/storage fields rejected bilingually, never
+honoured; unknown/denied (medical-Restricted for everyone except
+Medical Coordinator, Owner/Admin included)/cross-division/malformed
+record/lookup failure collapse to identical generic bilingual
+not-found (no existence leak, values never echoed); classification
+recomputed from kind, MEDICAL division always Restricted, stored
+flag can raise never lower; audit event (kind/classification only,
+no file name/medical details) recorded BEFORE mint, audit failure
+fails closed (nothing minted); TTL clamped INTERNAL ≤900s /
+RESTRICTED ≤300s, mint failure generic. +10 tests (suite 159/159,
+21 files). Verified: tests 159/159, strict tsc clean (probe exit
+2), `wasp compile` PASSED with V31 overlay (Wasp 0.27/Node
+26.15.1). Design + wiring prerequisites in
+docs/vivantia-nova/DOCUMENT-ACCESS-GUARD-DESIGN.md (PROPOSED).
+NOT wired into any query/action/route; document download NOT live,
+no bucket exists. Wiring owed storage provider/region (Stage 2,
+PDPL first), schema/migration, actor-resolving action, rate limits.
+Truth fix: V30 LANDED on PR #1 as c1e08c6 on 2027-01-01 on mu's
+explicit push choice (head verified 545080e before, c1e08c6 after,
+main untouched); earlier "staged, NOT pushed" notes under V30
+below are history, superseded by this entry.
+Landed: through V30 at c1e08c6 on PR #1. Staged: V31 locally —
+push paths in PUSH-PATHS-V31.md; re-verify head is c1e08c6
+immediately before any push, raise approval only when mu
+explicitly chooses push. Do not touch main.
+Handover NO-GO; build/screenshot/CI blockers unchanged.
+
+## V30 (2026-12-31, in-stack only; landed c1e08c6 on PR #1, 2027-01-01)
 Guarded notification-dispatch core — Stage 8 composition over the
 notify.ts templates, built pure and deliberately unwired. New
 `src/logistics/notificationDispatch.ts`: guardedNotificationDispatch

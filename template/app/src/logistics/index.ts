@@ -16,3 +16,4 @@ export * from "./rateLimitStore";
 export * from "./publicTracking";
 export * from "./publicIntake";
 export * from "./notificationDispatch";
+export * from "./documentAccess";
