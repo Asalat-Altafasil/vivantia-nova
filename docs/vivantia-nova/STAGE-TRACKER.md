@@ -4,7 +4,46 @@ Status vocabulary: NOT STARTED / IN PROGRESS / IN REVIEW / APPROVED /
 EXPORTED / VERIFIED / BLOCKED - INFORMATION REQUIRED.
 Rule: one stage at a time, stop at each gate for mu's explicit approve.
 
-## V31 (2027-01-01, in-stack only, staged locally, NOT pushed)
+## V32 (2027-01-01, in-stack only, staged locally, NOT pushed)
+Guarded report-export core — Stage 8 composition over
+reportCsv.ts + rbac.ts + audit.ts, built pure and deliberately
+unwired. New `src/logistics/reportExport.ts`:
+guardedReportExport with server-resolved actor + injected row
+source and audit sink; payload may carry only explicit en/ar
+`lang`, client actor/role/division/includeMedicalRestricted or
+any other field rejected bilingually, never honoured or echoed;
+export:generate permission required (Medical Coordinator denied
+generically, row source not read); medical-restricted and
+MEDICAL-division rows NEVER exported for any role incl.
+coordinator/admin, excluded silently before counting (proposed
+policy for mu in REPORT-EXPORT-GUARD-DESIGN.md — reportCsv's
+includeMedicalRestricted override is never passed);
+cross-division excluded per can() shipment:read, malformed
+stored rows skipped silently, visible-row cap 5000 after
+filtering with bilingual error; EXPORT_GENERATED audit
+(lang/row-count/division-scope only, no references/driver/
+notes) recorded BEFORE the CSV is returned, audit failure
+fails closed. search/kpis deliberately not composed (both let
+coordinator see restricted rows in-app). +14 tests (suite
+173/173, 22 files). Verified: tests 173/173, strict tsc clean
+(probe exit 2), `wasp compile` PASSED with V32 overlay (Wasp
+0.27/Node 26.15.1). Design + wiring prerequisites in
+docs/vivantia-nova/REPORT-EXPORT-GUARD-DESIGN.md (PROPOSED).
+NOT wired into any query/action/route; report export NOT live.
+Wiring owed mu export/retention decisions + Stage 2 PDPL/
+storage-region review, schema/migration (NOT applied),
+actor-resolving action, rate limits; emails stay bilingual.
+Truth fix: V31 LANDED on PR #1 as 66a5294 on 2027-01-01 on mu's
+explicit push choice (head verified c1e08c6 before, 66a5294
+after, main untouched); earlier "staged, NOT pushed" notes
+under V31 below are history, superseded by this entry.
+Landed: through V31 at 66a5294 on PR #1. Staged: V32 locally —
+push paths in PUSH-PATHS-V32.md; re-verify head is 66a5294
+immediately before any push, raise approval only when mu
+explicitly chooses push. Do not touch main.
+Handover NO-GO; build/screenshot/CI blockers unchanged.
+
+## V31 (2027-01-01, in-stack only; landed 66a5294 on PR #1, 2027-01-01)
 Guarded document-access core — Stage 8 composition over
 documents.ts + rbac.ts + audit.ts, built pure and deliberately
 unwired. New `src/logistics/documentAccess.ts`:

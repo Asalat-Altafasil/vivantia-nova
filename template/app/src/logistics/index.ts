@@ -17,3 +17,4 @@ export * from "./publicTracking";
 export * from "./publicIntake";
 export * from "./notificationDispatch";
 export * from "./documentAccess";
+export * from "./reportExport";
