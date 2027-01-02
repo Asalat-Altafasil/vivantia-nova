@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "name": "VIVANTIA NOVA brand tokens",
+    "status": "PROPOSED - mu approves palette (gold-on-dark-green logo vs Ultra Midnight/Sand)",
+    "date": "2026-12-23",
+    "source": "supplied official logo gold gradient #ffdf92/#ebbb66/#d19841 on dark green #012a1c; page tokens from index.html"
+  },
+  "color": {
+    "light": {
+      "green": "#012a1c",
+      "green2": "#063b28",
+      "gold": "#ebbb66",
+      "gold2": "#d19841",
+      "goldLight": "#ffdf92",
+      "goldText": "#8a5a12",
+      "pearl": "#f7f5ef",
+      "ink": "#10231b",
+      "muted": "#5b6b62",
+      "line": "#ddd6c4",
+      "card": "#ffffff"
+    },
+    "dark": {
+      "background": "#012a1c",
+      "surface": "#063b28",
+      "text": "#ffffff",
+      "textMuted": "#d8e6dd",
+      "accent": "#ebbb66",
+      "accentLight": "#ffdf92",
+      "accentDeep": "#d19841"
+    }
+  },
+  "font": {
+    "latin": "Manrope (licence check REQUIRED before production)",
+    "arabic": "IBM Plex Sans Arabic (licence check REQUIRED before production)"
+  },
+  "contrastPairs": [
+    {
+      "fg": "#ffffff",
+      "bg": "#012a1c",
+      "use": "white on green header/hero",
+      "ratio": 15.56
+    },
+    {
+      "fg": "#ebbb66",
+      "bg": "#012a1c",
+      "use": "gold badge/kicker on green",
+      "ratio": 8.77
+    },
+    {
+      "fg": "#ffdf92",
+      "bg": "#012a1c",
+      "use": "gold-light on green",
+      "ratio": 12.02
+    },
+    {
+      "fg": "#d19841",
+      "bg": "#012a1c",
+      "use": "deep gold on green",
+      "ratio": 6.14
+    },
+    {
+      "fg": "#d8e6dd",
+      "bg": "#012a1c",
+      "use": "hero subtext on green",
+      "ratio": 12.07
+    },
+    {
+      "fg": "#012a1c",
+      "bg": "#ebbb66",
+      "use": "green text on gold button",
+      "ratio": 8.77
+    },
+    {
+      "fg": "#012a1c",
+      "bg": "#d19841",
+      "use": "green text on deep-gold button end",
+      "ratio": 6.14
+    },
+    {
+      "fg": "#10231b",
+      "bg": "#f7f5ef",
+      "use": "body ink on pearl",
+      "ratio": 15.07
+    },
+    {
+      "fg": "#5b6b62",
+      "bg": "#f7f5ef",
+      "use": "muted on pearl",
+      "ratio": 5.17
+    },
+    {
+      "fg": "#5b6b62",
+      "bg": "#ffffff",
+      "use": "muted on card",
+      "ratio": 5.64
+    },
+    {
+      "fg": "#d19841",
+      "bg": "#f7f5ef",
+      "use": "deep gold kicker on pearl - DO NOT USE for text",
+      "ratio": 2.33
+    },
+    {
+      "fg": "#d19841",
+      "bg": "#ffffff",
+      "use": "deep gold number on card - DO NOT USE for text",
+      "ratio": 2.54
+    },
+    {
+      "fg": "#8a5a12",
+      "bg": "#f7f5ef",
+      "use": "gold-text kicker on pearl (replacement)",
+      "ratio": 5.42
+    },
+    {
+      "fg": "#8a5a12",
+      "bg": "#ffffff",
+      "use": "gold-text on card (replacement)",
+      "ratio": 5.91
+    },
+    {
+      "fg": "#063b28",
+      "bg": "#ffffff",
+      "use": "green2 Arabic label on card",
+      "ratio": 12.62
+    },
+    {
+      "fg": "#ebbb66",
+      "bg": "#063b28",
+      "use": "gold on green2 surface",
+      "ratio": 7.11
+    }
+  ]
+}

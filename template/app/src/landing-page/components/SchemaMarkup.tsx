@@ -1,30 +1,23 @@
-// JSON-LD structured data for SEO. Helps search engines and LLMs understand
-// your app so it can appear in rich results and AI answers. Customize the
-// placeholders below to match your product. See https://schema.org for types.
+// VIVANTIA NOVA / فيفانتيا نوفا — JSON-LD structured data.
+// Replaces the Open SaaS demo schema ("Your Open SaaS App", fake offer).
+// Only factually valid fields: no URL, logo URL, offer, price, rating or
+// contact until the real domain and company facts are supplied (REQUIRED).
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "SoftwareApplication",
-      "@id": "https://your-saas-app.com/#software",
-      name: "Your Open SaaS App",
-      description: "Your apps main description and features.",
-      url: "https://your-saas-app.com",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Cross-platform",
-      image: "https://your-saas-app.com/public-banner.webp",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
+      "@type": "Organization",
+      name: "VIVANTIA NOVA",
+      alternateName: "فيفانتيا نوفا",
+      slogan: "PROGRESS. CONNECTED. · نتقدم معاً",
+      description:
+        "A United Enterprise for a Smarter Tomorrow. Planned Saudi enterprise (2027) coordinating logistics, medical services, construction and contracts. مؤسسة متكاملة نحو مستقبل أكثر ذكاءً.",
     },
     {
       "@type": "WebSite",
-      "@id": "https://your-saas-app.com/#website",
-      url: "https://your-saas-app.com",
-      name: "Your Open SaaS App",
-      description: "Your apps main description and features.",
+      name: "VIVANTIA NOVA",
+      alternateName: "فيفانتيا نوفا",
+      inLanguage: ["en", "ar"],
     },
   ],
 };

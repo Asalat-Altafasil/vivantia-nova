@@ -43,6 +43,9 @@ function generateMockUserData(): MockUserData {
     username: faker.internet.userName({ firstName, lastName }),
     createdAt,
     isAdmin: false,
+    // VIVANTIA NOVA (V23): mock users have no account language
+    // (null = unknown, bilingual emails). Seed not wired (V19).
+    preferredLanguage: null,
     credits,
     subscriptionStatus,
     paymentProcessorUserId: hasUserPaidOnStripe

@@ -330,3 +330,42 @@
 .apexcharts-xaxistooltip-bottom:before {
   @apply dark:border-b-muted!;
 }
+
+/* VIVANTIA NOVA brand tokens (Stage 3/4, gold on dark green from the
+   supplied official logo). Additions only: appended layer overrides the
+   template variables by cascade; no template line is changed. Deep gold
+   #d19841 fails AA as small text on light (2.33:1) — use --vn-gold-text
+   #8a5a12 (5.42:1) for small text on light backgrounds. Palette decision
+   (gold/green vs Ultra Midnight/Sand) still awaits mu. */
+@theme inline {
+  --color-vn-green: #012a1c;
+  --color-vn-gold: #ebbb66;
+  --color-vn-gold-light: #ffdf92;
+  --color-vn-gold-deep: #d19841;
+  --color-vn-gold-text: #8a5a12;
+  --color-vn-mist: #d8e6dd;
+}
+
+@layer base {
+  :root {
+    --primary: 160 96% 8%;
+    --primary-foreground: 42 100% 79%;
+    --secondary: 38 72% 66%;
+    --secondary-foreground: 160 96% 8%;
+    --accent: 38 79% 30%;
+    --accent-foreground: 0 0% 100%;
+    --ring: 38 79% 30%;
+  }
+
+  .dark {
+    --background: 160 96% 8%;
+    --card: 160 80% 11%;
+    --primary: 38 72% 66%;
+    --primary-foreground: 160 96% 8%;
+    --secondary: 42 100% 79%;
+    --secondary-foreground: 160 96% 8%;
+    --accent: 38 72% 66%;
+    --accent-foreground: 160 96% 8%;
+    --ring: 38 72% 66%;
+  }
+}

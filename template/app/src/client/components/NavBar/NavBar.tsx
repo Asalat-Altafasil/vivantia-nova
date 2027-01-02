@@ -14,7 +14,9 @@ import { throttleWithTrailingInvocation } from "../../../shared/utils";
 import { UserDropdown } from "../../../user/UserDropdown";
 import { UserMenuItems } from "../../../user/UserMenuItems";
 import { useIsLandingPage } from "../../hooks/useIsLandingPage";
-import logo from "../../static/logo.svg";
+import logo from "../../static/vivantia_nova_logo_transparent.svg";
+import { useLang } from "../../../auth/useLang";
+import { navContent } from "../../../landing-page/landingContent";
 import { cn } from "../../utils";
 import { DarkModeSwitcher } from "../DarkModeSwitcher";
 import { Announcement } from "./Announcement";
@@ -30,6 +32,7 @@ export function NavBar({
   navigationItems: NavigationItem[];
 }) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [lang] = useLang();
   const isLandingPage = useIsLandingPage();
 
   useEffect(() => {
@@ -70,7 +73,7 @@ export function NavBar({
                 "p-6 lg:px-8": !isScrolled,
               },
             )}
-            aria-label="Global"
+            aria-label={navContent.globalNav[lang]}
           >
             <div className="flex items-center gap-6">
               <WaspRouterLink
@@ -87,12 +90,12 @@ export function NavBar({
                     },
                   )}
                 >
-                  Your SaaS
+                  {navContent.brand[lang]}
                 </span>
               </WaspRouterLink>
 
               <ul className="ml-4 hidden items-center gap-6 lg:flex">
-                {renderNavigationItems(navigationItems)}
+                {renderNavigationItems(useLocalizedItems(navigationItems))}
               </ul>
             </div>
             <NavBarMobileMenu
@@ -109,6 +112,7 @@ export function NavBar({
 
 function NavBarDesktopUserDropdown({ isScrolled }: { isScrolled: boolean }) {
   const { data: user, isLoading: isUserLoading } = useAuth();
+  const [lang] = useLang();
 
   return (
     <div className="hidden items-center justify-end gap-3 lg:flex lg:flex-1">
@@ -127,7 +131,7 @@ function NavBarDesktopUserDropdown({ isScrolled }: { isScrolled: boolean }) {
           )}
         >
           <div className="text-foreground hover:text-primary flex items-center transition-colors duration-300 ease-in-out">
-            Log in{" "}
+            {navContent.login[lang]}{" "}
             <LogIn
               size={isScrolled ? "1rem" : "1.1rem"}
               className={cn("transition-all duration-300", {
@@ -154,6 +158,7 @@ function NavBarMobileMenu({
   navigationItems: NavigationItem[];
 }) {
   const { data: user, isLoading: isUserLoading } = useAuth();
+  const [lang] = useLang();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -166,7 +171,7 @@ function NavBarMobileMenu({
               "text-muted-foreground hover:text-muted hover:bg-accent inline-flex items-center justify-center rounded-md transition-colors",
             )}
           >
-            <span className="sr-only">Open main menu</span>
+            <span className="sr-only">{navContent.openMenu[lang]}</span>
             <Menu
               className={cn("transition-all duration-300", {
                 "size-8 p-1": !isScrolled,
@@ -180,7 +185,7 @@ function NavBarMobileMenu({
           <SheetHeader>
             <SheetTitle className="flex items-center">
               <WaspRouterLink to={routes.LandingPageRoute.to}>
-                <span className="sr-only">Your SaaS</span>
+                <span className="sr-only">{navContent.brand[lang]}</span>
                 <NavLogo isScrolled={false} />
               </WaspRouterLink>
             </SheetTitle>
@@ -188,13 +193,13 @@ function NavBarMobileMenu({
           <div className="mt-6 flow-root">
             <div className="divide-border -my-6 divide-y">
               <ul className="space-y-2 py-6">
-                {renderNavigationItems(navigationItems, setMobileMenuOpen)}
+                {renderNavigationItems(useLocalizedItems(navigationItems), setMobileMenuOpen)}
               </ul>
               <div className="py-6">
                 {isUserLoading ? null : !user ? (
                   <WaspRouterLink to={routes.LoginRoute.to}>
                     <div className="text-foreground hover:text-primary flex items-center justify-end transition-colors duration-300 ease-in-out">
-                      Log in <LogIn size="1.1rem" className="ml-1" />
+                      {navContent.login[lang]} <LogIn size="1.1rem" className="ml-1" />
                     </div>
                   </WaspRouterLink>
                 ) : (
@@ -215,6 +220,11 @@ function NavBarMobileMenu({
       </Sheet>
     </div>
   );
+}
+
+function useLocalizedItems(items: NavigationItem[]): NavigationItem[] {
+  const [lang] = useLang();
+  return items.map((i) => ({ ...i, name: navContent.items[i.name]?.[lang] ?? i.name }));
 }
 
 function renderNavigationItems(
@@ -252,7 +262,7 @@ function NavLogo({ isScrolled }: { isScrolled: boolean }) {
         "size-7": isScrolled,
       })}
       src={logo}
-      alt="Your SaaS App"
+      alt="VIVANTIA NOVA / فيفانتيا نوفا"
     />
   );
 }
